@@ -1,0 +1,1308 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>New Level Unlocked — Premium Tech Zimbabwe</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+html,body{margin:0;padding:0;overflow-x:hidden;box-sizing:border-box}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --blue:#0a2a5e;--blue-dark:#061a3d;--blue-mid:#1a4a8a;
+  --accent:#00b4d8;--red:#c0392b;
+  --text:#1a1a1a;--text-light:#555;--text-muted:#888;
+  --bg:#fff;--bg-light:#f6f8fc;--bg-card:#f0f4fa;
+  --border:#e0e8f0;--radius:12px;
+}
+body{font-family:'DM Sans',sans-serif;font-size:14px;color:var(--text);background:var(--bg)}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+button{cursor:pointer;font-family:inherit}
+
+/* TOPBAR */
+.topbar{background:#061a3d;color:#fff;font-size:11.5px;padding:7px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:4px}
+.topbar-center{flex:1;text-align:center}
+.topbar-center a{color:#90e0ef;text-decoration:underline;margin-left:8px}
+.topbar-right{flex-shrink:0;display:flex;align-items:center;gap:10px}
+
+/* HEADER */
+header{background:#fff;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;padding:0 24px}
+.header-inner{max-width:1320px;margin:0 auto;display:flex;align-items:center;gap:20px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.logo-icon{width:46px;height:46px;background:linear-gradient(135deg,#0a2a5e,#1a4a8a);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;font-weight:800;flex-shrink:0;letter-spacing:-0.04em}
+.logo-text{font-size:15px;font-weight:700;color:var(--blue-dark);line-height:1.2}
+.logo-text span{display:block;font-size:10.5px;font-weight:400;color:var(--text-muted)}
+nav{display:flex;align-items:center;gap:2px;margin:0 10px;flex-shrink:0}
+.nav-link{padding:7px 12px;font-size:13px;font-weight:500;color:var(--text);border-radius:6px;transition:.2s;white-space:nowrap;display:flex;align-items:center;gap:4px}
+.nav-link:hover{background:var(--bg-light)}
+.search-bar{flex:1;position:relative;max-width:400px}
+.search-bar input{width:100%;padding:8px 38px 8px 15px;border:1.5px solid var(--border);border-radius:22px;font-size:13px;font-family:inherit;outline:none;transition:.2s}
+.search-bar input:focus{border-color:var(--blue)}
+.search-bar button{position:absolute;right:11px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--text-muted);font-size:14px;cursor:pointer}
+.header-actions{display:flex;align-items:center;gap:14px;margin-left:auto;flex-shrink:0}
+.header-btn{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:500;color:var(--text);cursor:pointer;padding:6px 8px;border-radius:6px;transition:.2s;background:none;border:none}
+.header-btn:hover{background:var(--bg-light)}
+.cart-count{background:#00b4d8;color:#fff;border-radius:50%;width:17px;height:17px;font-size:9.5px;display:flex;align-items:center;justify-content:center;font-weight:700}
+.wa-nav-btn{display:flex;align-items:center;gap:5px;background:rgba(37,211,102,0.1);border:1.5px solid rgba(37,211,102,0.3);color:#1a8a3a;padding:6px 13px;border-radius:20px;font-size:12.5px;font-weight:600;transition:.2s}
+.wa-nav-btn:hover{background:rgba(37,211,102,0.18)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;border:none;background:none}
+.hamburger span{display:block;width:22px;height:2px;background:var(--text);border-radius:2px}
+
+/* MOBILE NAV */
+.mobile-nav{display:none;position:fixed;top:0;left:0;width:280px;height:100vh;background:#fff;z-index:200;padding:24px 20px;box-shadow:4px 0 20px rgba(0,0,0,.15);transform:translateX(-100%);transition:.3s;overflow-y:auto}
+.mobile-nav.open{transform:translateX(0)}
+.mobile-nav-close{position:absolute;top:16px;right:16px;background:none;border:none;font-size:20px;cursor:pointer}
+.mobile-nav a{display:block;padding:12px 0;font-size:14.5px;font-weight:500;border-bottom:1px solid var(--border);color:var(--text)}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:150}
+.overlay.open{display:block}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;min-height:460px;display:flex;align-items:center;background:linear-gradient(140deg,#020d1f 0%,#061a3d 15%,#0a3a7a 35%,#0077b6 52%,#0a3a7a 70%,#061a3d 85%,#020d1f 100%)}
+.hero::after{content:'';position:absolute;top:-150px;right:-80px;width:680px;height:680px;border-radius:50%;background:radial-gradient(circle,rgba(0,180,216,.22) 0%,transparent 68%);pointer-events:none}
+.hero-inner{max-width:1320px;margin:0 auto;padding:56px 40px;display:flex;align-items:center;width:100%;gap:40px;position:relative;z-index:2}
+.hero-text{flex:1}
+.hero-badge{display:inline-flex;align-items:center;gap:7px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:50px;padding:5px 14px;margin-bottom:20px}
+.hero-badge .dot{width:7px;height:7px;background:#00c851;border-radius:50%;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(0,200,81,.5)}50%{box-shadow:0 0 0 6px rgba(0,200,81,0)}}
+.hero-badge span{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.8)}
+.hero-text h1{font-size:clamp(24px,4vw,58px);font-weight:800;color:#fff;line-height:1.12;margin-bottom:14px;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.hero-text h1 em{font-style:normal;color:#00b4d8}
+.hero-text .hero-body{font-size:13.5px;color:rgba(255,255,255,.9);margin-bottom:26px;max-width:420px;line-height:1.65}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn-primary{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.18);color:#fff;padding:11px 28px;border-radius:4px;font-size:13.5px;font-weight:700;border:2px solid rgba(255,255,255,.85);transition:.2s;cursor:pointer;backdrop-filter:blur(4px)}
+.btn-primary:hover{background:rgba(255,255,255,.30)}
+.btn-primary-solid{display:inline-flex;align-items:center;gap:8px;background:var(--blue-dark);color:#fff;padding:11px 28px;border-radius:4px;font-size:13.5px;font-weight:700;border:2px solid var(--blue-dark);transition:.2s;cursor:pointer}
+.btn-primary-solid:hover{background:var(--blue-mid)}
+.hero-img{flex:1;max-width:500px;display:flex;justify-content:flex-end;align-items:center}
+.hero-img img{width:100%;max-height:380px;object-fit:contain;filter:drop-shadow(0 20px 60px rgba(0,0,0,.5));animation:float 5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+
+/* TRUST BAR */
+.trust-bar{border-top:1px solid var(--border);border-bottom:1px solid var(--border);background:var(--bg-light);padding:18px 24px}
+.trust-inner{max-width:1320px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.trust-item{display:flex;align-items:center;gap:9px;color:var(--text-light);font-size:12.5px;font-weight:500;white-space:nowrap}
+.trust-item i{color:var(--blue-mid);font-size:14px}
+
+/* SECTIONS */
+.section{padding:52px 24px;width:100%;box-sizing:border-box}
+.section-inner{max-width:1320px;margin:0 auto}
+.section-title{font-size:21px;font-weight:700;margin-bottom:26px}
+.cat-section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.cat-section-header h2{font-size:20px;font-weight:700;display:flex;align-items:center;gap:10px}
+.cat-section-header h2 i{color:var(--blue-dark);font-size:18px}
+.eyebrow{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--blue-mid);margin-bottom:8px}
+.view-all{font-size:13px;font-weight:600;color:var(--blue-dark);border:1.5px solid var(--blue-dark);padding:6px 15px;border-radius:20px;transition:.2s;white-space:nowrap;cursor:pointer}
+.view-all:hover{background:var(--blue-dark);color:#fff}
+
+/* CATEGORY NAV */
+.cat-nav-btn{display:inline-flex;align-items:center;gap:8px;padding:10px 20px;border:2px solid var(--border);border-radius:30px;font-size:13px;font-weight:600;background:#fff;color:var(--text);cursor:pointer;transition:.22s;white-space:nowrap}
+.cat-nav-btn i{font-size:13px;color:var(--blue-mid)}
+.cat-nav-btn:hover{background:var(--blue-dark);color:#fff;border-color:var(--blue-dark)}
+.cat-nav-btn:hover i{color:#fff}
+
+/* PRODUCT CARDS */
+.products-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.product-card{background:#fff;border:1.5px solid var(--border);border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:box-shadow .2s,border-color .2s,transform .2s;position:relative}
+.product-card:hover{border-color:#bbb;box-shadow:0 6px 20px rgba(0,0,0,.10);transform:translateY(-2px)}
+.product-img{background:#f8f8f8;border-bottom:1px solid #f0f0f0;aspect-ratio:1;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:16px}
+.product-img img{width:100%;height:100%;object-fit:contain;transition:.3s}
+.product-card:hover .product-img img{transform:scale(1.04)}
+.product-badge{position:absolute;top:9px;left:9px;background:var(--blue-dark);color:#fff;font-size:9.5px;font-weight:700;padding:3px 9px;border-radius:20px;z-index:2}
+.product-badge.sale{background:#c0392b}
+.product-badge.new{background:#0a7a38}
+.product-badge.gaming{background:#7c3aed}
+.wishlist-btn{position:absolute;top:9px;right:9px;width:30px;height:30px;border-radius:50%;background:#fff;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:12px;color:var(--text-muted);transition:.2s;z-index:2}
+.wishlist-btn:hover,.wishlist-btn.active{color:#e74c3c;border-color:#e74c3c}
+.product-info{padding:13px}
+.product-name{font-size:13px;font-weight:600;margin-bottom:4px;line-height:1.4;color:var(--text)}
+.product-spec{font-size:11.5px;color:var(--text-muted);margin-bottom:7px;line-height:1.5}
+.product-stars{display:flex;align-items:center;gap:4px;margin-bottom:9px}
+.stars{color:#f5a623;font-size:11.5px}
+.review-count{font-size:10.5px;color:var(--text-muted)}
+.product-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.product-price{font-size:14.5px;font-weight:700;color:var(--text)}
+.old-price{font-size:11.5px;color:var(--text-muted);text-decoration:line-through;font-weight:400;margin-left:4px}
+.btn-cart{border:1.5px solid var(--text);background:#fff;padding:6px 13px;border-radius:18px;font-size:12px;font-weight:600;transition:.2s;white-space:nowrap}
+.btn-cart:hover{background:var(--blue-dark);color:#fff;border-color:var(--blue-dark)}
+
+/* FILTER PILLS */
+.filter-pills{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:22px}
+.pill{padding:7px 16px;border:1.5px solid var(--border);border-radius:22px;font-size:12.5px;font-weight:500;cursor:pointer;transition:.2s;background:#fff;white-space:nowrap}
+.pill:hover{border-color:var(--text)}
+.pill.active{background:var(--blue-dark);color:#fff;border-color:var(--blue-dark)}
+
+/* BRANDS */
+.brands-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.brand-card{background:var(--bg-light);border:1.5px solid var(--border);border-radius:var(--radius);padding:15px 18px;display:flex;align-items:center;gap:13px;cursor:pointer;transition:.2s}
+.brand-card:hover{border-color:var(--blue);background:#fff;box-shadow:0 4px 16px rgba(0,0,0,.06)}
+.brand-logo{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;color:#fff;flex-shrink:0;letter-spacing:-.02em}
+.brand-name{font-size:13.5px;font-weight:600;color:var(--text)}
+.brand-sub{font-size:11.5px;color:var(--text-muted);margin-top:2px}
+
+/* STATS BANNER */
+.stats-banner{background:var(--bg-light);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:44px 24px}
+.stats-inner{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.stat-card{background:#fff;border:1.5px solid var(--border);border-radius:var(--radius);padding:24px;text-align:center}
+.stat-num{font-size:clamp(28px,3.5vw,44px);font-weight:800;color:var(--blue-dark);letter-spacing:-.03em}
+.stat-num span{color:var(--accent)}
+.stat-label{font-size:12.5px;color:var(--text-muted);margin-top:5px;font-weight:500}
+
+/* DEAL BANNER */
+.blue-banner{background:var(--blue-dark);border-radius:var(--radius);padding:52px;display:flex;align-items:center;gap:48px;overflow:hidden;position:relative}
+.blue-banner-text{flex:1;position:relative;z-index:1}
+.blue-banner-text h2{font-size:clamp(22px,2.8vw,40px);font-weight:800;color:#fff;margin-bottom:10px;line-height:1.2}
+.blue-banner-text p{font-size:13.5px;color:rgba(255,255,255,.75);line-height:1.7;max-width:380px}
+.btn-outline{display:inline-flex;align-items:center;gap:8px;border:2px solid #fff;color:#fff;padding:11px 26px;border-radius:38px;font-size:13.5px;font-weight:600;margin-top:22px;transition:.2s;background:none;cursor:pointer}
+.btn-outline:hover{background:#fff;color:var(--blue-dark)}
+.blue-banner-img{flex:1;max-width:380px;display:flex;align-items:center;justify-content:center;position:relative;z-index:1}
+.blue-banner-img img{width:100%;max-height:260px;object-fit:contain;filter:drop-shadow(0 12px 40px rgba(0,0,0,.5))}
+
+/* DELIVERY BAND */
+.delivery-band{background:var(--accent);padding:clamp(40px,5vw,72px) 24px}
+.delivery-inner{max-width:1320px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap}
+.delivery-text h2{font-size:clamp(22px,3vw,38px);font-weight:800;color:#fff;margin-bottom:8px;line-height:1.1}
+.delivery-text p{font-size:13.5px;color:rgba(255,255,255,.85);line-height:1.65}
+.btn-white{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--blue-dark);padding:13px 28px;border-radius:var(--radius);font-size:14px;font-weight:700;border:none;cursor:pointer;transition:.2s}
+.btn-white:hover{background:rgba(255,255,255,.92);transform:translateY(-1px)}
+
+/* ABOUT */
+.about-section{background:var(--bg-light);padding:72px 24px}
+.about-inner{max-width:1320px;margin:0 auto}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about-label{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--blue-mid);background:#dbeafe;padding:5px 14px;border-radius:20px;margin-bottom:18px}
+.about-heading{font-size:clamp(24px,3vw,40px);font-weight:800;color:var(--blue-dark);line-height:1.2;margin-bottom:18px}
+.about-heading span{color:var(--accent)}
+.about-lead{font-size:14.5px;color:var(--text-light);line-height:1.8;margin-bottom:14px}
+.about-stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:28px;margin-top:28px}
+.about-stat{background:#fff;border:1.5px solid var(--border);border-radius:12px;padding:18px 20px;text-align:center}
+.about-stat-num{font-size:26px;font-weight:800;color:var(--blue-dark);line-height:1}
+.about-stat-num sup{font-size:14px;vertical-align:super}
+.about-stat-label{font-size:11.5px;color:var(--text-muted);margin-top:5px;font-weight:500}
+.about-pillars{display:flex;flex-direction:column;gap:14px}
+.about-pillar{display:flex;align-items:flex-start;gap:16px;background:#fff;border:1.5px solid var(--border);border-radius:12px;padding:18px 20px;transition:.2s}
+.about-pillar:hover{border-color:var(--blue-mid);box-shadow:0 4px 14px rgba(0,0,0,.07)}
+.about-pillar-icon{width:42px;height:42px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:17px}
+.about-pillar h4{font-size:14px;font-weight:700;margin-bottom:4px;color:var(--blue-dark)}
+.about-pillar p{font-size:12.5px;color:var(--text-muted);line-height:1.6}
+
+/* SERVICES */
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.service-card{border-radius:var(--radius);overflow:hidden;cursor:pointer;transition:.2s;border:1.5px solid var(--border);background:#fff}
+.service-card:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(0,0,0,.08)}
+.service-top{padding:26px;background:var(--bg-card)}
+.svc-ico{width:48px;height:48px;border-radius:10px;background:#dbeafe;border:1px solid rgba(10,42,94,.12);display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--blue-dark);margin-bottom:16px}
+.service-top h3{font-size:15px;font-weight:700;margin-bottom:7px;color:var(--blue-dark)}
+.service-top p{font-size:12.5px;color:var(--text-muted);line-height:1.65}
+
+/* REVIEWS */
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.review-card{background:#fff;border:1.5px solid var(--border);border-radius:var(--radius);padding:24px;transition:.2s}
+.review-card:hover{border-color:#bbb;box-shadow:0 4px 16px rgba(0,0,0,.07)}
+.review-stars{color:#f5a623;font-size:14px;margin-bottom:12px;letter-spacing:2px}
+.review-text{font-size:13px;color:var(--text-light);line-height:1.75;margin-bottom:18px}
+.reviewer{display:flex;align-items:center;gap:12px}
+.reviewer-avatar{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#fff;flex-shrink:0}
+.reviewer-name{font-size:13px;font-weight:600;color:var(--text)}
+.reviewer-loc{font-size:11px;color:var(--text-muted);margin-top:1px}
+.review-verified{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:600;color:#0a7a38;margin-top:5px}
+
+/* FAQ */
+.faq-section{background:var(--bg-light);padding:72px 24px}
+.faq-inner{max-width:860px;margin:0 auto}
+.faq-header{text-align:center;margin-bottom:40px}
+.faq-header h2{font-size:clamp(22px,3vw,36px);font-weight:800;color:var(--blue-dark);margin-bottom:10px}
+.faq-header p{font-size:13.5px;color:var(--text-muted)}
+.faq-list{display:flex;flex-direction:column;gap:10px;margin-bottom:32px}
+.faq-item{background:#fff;border:1.5px solid var(--border);border-radius:12px;overflow:hidden;transition:border-color .25s,box-shadow .25s}
+.faq-item.open{border-color:var(--blue-mid);box-shadow:0 4px 18px rgba(10,42,94,.09)}
+.faq-question{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;cursor:pointer;gap:12px;user-select:none}
+.faq-question-text{font-size:14px;font-weight:600;color:var(--blue-dark);line-height:1.4}
+.faq-icon{width:28px;height:28px;border-radius:50%;background:var(--bg-light);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:transform .3s,background .25s;font-size:12px;color:var(--blue-mid)}
+.faq-item.open .faq-icon{transform:rotate(45deg);background:var(--blue-dark);color:#fff}
+.faq-answer{max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.4,0,.2,1)}
+.faq-answer-inner{padding:0 22px 18px;font-size:13.5px;color:var(--text-light);line-height:1.8}
+.faq-item.open .faq-answer{max-height:400px}
+.faq-cta{background:#fff;border:1.5px solid var(--border);border-radius:14px;padding:28px 32px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.faq-cta-text h4{font-size:16px;font-weight:700;color:var(--blue-dark);margin-bottom:5px}
+.faq-cta-text p{font-size:13px;color:var(--text-muted)}
+.faq-cta-btn{display:inline-flex;align-items:center;gap:8px;background:#25d366;color:#fff;padding:12px 24px;border-radius:30px;font-size:13.5px;font-weight:700;border:none;cursor:pointer;white-space:nowrap;transition:.2s;flex-shrink:0}
+.faq-cta-btn:hover{background:#1db954;transform:scale(1.03)}
+
+/* LOCATION */
+.location-section{background:#fff;padding:72px 24px}
+.location-inner{max-width:1320px;margin:0 auto}
+.location-header{text-align:center;margin-bottom:44px}
+.location-header h2{font-size:clamp(22px,3vw,36px);font-weight:800;color:var(--blue-dark);margin-bottom:10px}
+.location-header p{font-size:14px;color:var(--text-muted);max-width:500px;margin:0 auto}
+.location-grid{display:grid;grid-template-columns:1fr 420px;gap:40px;align-items:start}
+.location-map-wrap{border-radius:16px;overflow:hidden;border:1.5px solid var(--border);box-shadow:0 8px 32px rgba(0,0,0,.08);background:var(--bg-card);aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px}
+.location-map-wrap i{font-size:44px;color:var(--accent)}
+.map-label{font-size:14px;font-weight:600;color:var(--text-light);text-align:center}
+.map-sub{font-size:12px;color:var(--text-muted)}
+.btn-dark-outline{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--blue-dark);color:var(--blue-dark);padding:9px 18px;border-radius:20px;font-size:13px;font-weight:600;background:#fff;cursor:pointer;transition:.2s;margin-top:8px}
+.btn-dark-outline:hover{background:var(--blue-dark);color:#fff}
+.location-details{display:flex;flex-direction:column;gap:13px}
+.location-card{background:var(--bg-light);border:1.5px solid var(--border);border-radius:12px;padding:18px 22px;display:flex;gap:16px;align-items:flex-start;transition:.2s}
+.location-card:hover{border-color:var(--blue-mid);background:#fff}
+.location-card-icon{width:40px;height:40px;border-radius:10px;background:var(--blue-dark);display:flex;align-items:center;justify-content:center;color:#fff;font-size:16px;flex-shrink:0}
+.location-card h4{font-size:13.5px;font-weight:700;color:var(--blue-dark);margin-bottom:4px}
+.location-card p,.location-card a{font-size:12.5px;color:var(--text-muted);line-height:1.6}
+.location-card a{color:var(--blue-mid);font-weight:600}
+.location-card a:hover{text-decoration:underline}
+.wa-cta-block{background:#fff;border:1.5px solid rgba(37,211,102,.3);border-radius:12px;padding:20px 22px;display:flex;align-items:center;gap:14px;margin-top:6px}
+.wa-cta-icon{width:44px;height:44px;border-radius:11px;background:rgba(37,211,102,.1);display:flex;align-items:center;justify-content:center;font-size:22px;color:#25d366;flex-shrink:0}
+.wa-cta-text strong{display:block;font-size:14px;font-weight:700;color:var(--text)}
+.wa-cta-text span{font-size:12px;color:var(--text-muted)}
+.wa-cta-btn{margin-left:auto;background:#25d366;color:#fff;padding:9px 18px;border-radius:22px;font-size:13px;font-weight:700;flex-shrink:0;border:none;cursor:pointer;transition:.2s;white-space:nowrap}
+.wa-cta-btn:hover{background:#1db954}
+
+/* FOOTER */
+footer{background:#fff;border-top:1px solid var(--border);padding:52px 24px 0}
+.footer-inner{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr 1fr;gap:36px;padding-bottom:44px}
+.footer-brand p{font-size:12.5px;color:var(--text-muted);line-height:1.7;max-width:250px;margin-top:11px}
+.footer-payments{margin-top:22px}
+.footer-payments h5{font-size:11px;font-weight:600;color:var(--text-muted);margin-bottom:10px;text-transform:uppercase;letter-spacing:.05em}
+.pay-icons{display:flex;flex-wrap:wrap;gap:7px}
+.pay-badge{border:1.5px solid var(--border);border-radius:6px;padding:4px 9px;font-size:10.5px;font-weight:700;background:#fff;color:var(--text)}
+.footer-col h4{font-size:13px;font-weight:700;margin-bottom:16px;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted)}
+.footer-col ul{list-style:none}
+.footer-col li{margin-bottom:9px}
+.footer-col a{font-size:12.5px;color:var(--text-muted);transition:.2s}
+.footer-col a:hover{color:var(--blue-dark)}
+.footer-bottom{border-top:1px solid var(--border);padding:18px 0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;max-width:1320px;margin:0 auto}
+.footer-copy{font-size:11.5px;color:var(--text-muted)}
+.footer-links{display:flex;gap:18px}
+.footer-links a{font-size:11.5px;color:var(--text-muted);transition:.2s}
+.footer-links a:hover{color:var(--blue-dark)}
+
+/* CART DRAWER */
+.cart-drawer{position:fixed;top:0;right:-420px;width:420px;max-width:100vw;height:100vh;background:#fff;z-index:300;box-shadow:-4px 0 30px rgba(0,0,0,.15);transition:.35s;display:flex;flex-direction:column}
+.cart-drawer.open{right:0}
+.cart-header{padding:18px 22px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.cart-header h3{font-size:16px;font-weight:700;display:flex;align-items:center;gap:8px}
+.cart-header h3 i{color:var(--accent)}
+.cart-close{background:none;border:none;font-size:19px;cursor:pointer;color:var(--text-muted)}
+.cart-items{flex:1;overflow-y:auto;padding:18px 22px}
+.cart-empty{text-align:center;padding:56px 0;color:var(--text-muted)}
+.cart-empty i{font-size:44px;margin-bottom:14px;display:block;color:var(--border)}
+.cart-item{display:flex;gap:13px;padding:14px 0;border-bottom:1px solid var(--border)}
+.cart-item-img{width:65px;height:65px;border-radius:8px;object-fit:contain;background:#f8f8f8;border:1px solid var(--border);flex-shrink:0;padding:4px}
+.cart-item-info{flex:1;min-width:0}
+.cart-item-info h4{font-size:13px;font-weight:600;margin-bottom:4px;color:var(--text)}
+.cart-item-price{font-size:13.5px;font-weight:700;margin-top:5px;color:var(--blue-dark)}
+.cart-item-remove{background:none;border:none;color:var(--text-muted);font-size:12.5px;cursor:pointer;padding:4px;flex-shrink:0}
+.cart-item-remove:hover{color:var(--red)}
+.qty-ctrl{display:flex;align-items:center;gap:7px;margin-top:7px}
+.qty-btn{width:24px;height:24px;border:1.5px solid var(--border);border-radius:6px;background:#fff;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.2s}
+.qty-btn:hover{border-color:var(--text)}
+.qty-num{font-size:12.5px;font-weight:600;min-width:18px;text-align:center}
+.cart-footer{padding:18px 22px;border-top:1px solid var(--border)}
+.cart-total{display:flex;justify-content:space-between;font-size:15px;font-weight:700;margin-bottom:14px}
+.btn-checkout{width:100%;padding:13px;background:var(--blue-dark);color:#fff;border:none;border-radius:28px;font-size:14px;font-weight:700;cursor:pointer;transition:.2s}
+.btn-checkout:hover{background:var(--blue-mid)}
+
+/* PDP */
+.pdp-page{position:fixed;inset:0;background:#fff;z-index:500;overflow-y:auto;transform:translateY(100%);transition:transform .4s cubic-bezier(.4,0,.2,1)}
+.pdp-page.open{transform:translateY(0)}
+.pdp-topbar{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--border);padding:0 22px;height:58px;display:flex;align-items:center;gap:14px}
+.pdp-back{display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;color:var(--blue-dark);background:none;border:1.5px solid var(--blue-dark);cursor:pointer;padding:7px 15px;border-radius:22px;transition:.2s}
+.pdp-back:hover{background:var(--blue-dark);color:#fff}
+.pdp-breadcrumb{font-size:12.5px;color:var(--text-muted)}
+.pdp-inner{max-width:1320px;margin:0 auto;padding:36px 22px 72px}
+.pdp-main{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-bottom:56px}
+.pdp-main-img{background:#f8f8f8;border:1.5px solid var(--border);border-radius:14px;aspect-ratio:1;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:28px;margin-bottom:14px}
+.pdp-main-img img{width:100%;height:100%;object-fit:contain}
+.pdp-thumbs{display:flex;gap:9px;flex-wrap:wrap}
+.pdp-thumb{width:74px;height:74px;border-radius:9px;border:2px solid var(--border);background:#fff;padding:5px;cursor:pointer;transition:.2s;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pdp-thumb.active{border-color:var(--blue-dark)}
+.pdp-thumb img{width:100%;height:100%;object-fit:contain}
+.pdp-badge{display:inline-block;background:var(--blue-dark);color:#fff;font-size:10.5px;font-weight:700;padding:3px 10px;border-radius:11px;margin-bottom:11px}
+.pdp-name{font-size:26px;font-weight:700;line-height:1.2;margin-bottom:11px;color:var(--text)}
+.pdp-stars-row{display:flex;align-items:center;gap:8px;margin-bottom:14px;font-size:12.5px;color:var(--text-muted)}
+.pdp-price-row{display:flex;align-items:baseline;gap:11px;margin-bottom:7px;flex-wrap:wrap}
+.pdp-price{font-size:33px;font-weight:800;color:var(--text)}
+.pdp-old-price{font-size:16px;color:var(--text-muted);text-decoration:line-through;font-weight:400}
+.pdp-monthly{font-size:12.5px;color:var(--text-muted);margin-bottom:18px}
+.pdp-desc{font-size:13.5px;color:var(--text-light);line-height:1.75;margin-bottom:22px;padding-bottom:22px;border-bottom:1px solid var(--border)}
+.pdp-label{font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--text-muted);margin-bottom:9px}
+.pdp-stock-note{font-size:12.5px;color:var(--red);font-weight:600;margin-bottom:18px;display:flex;align-items:center;gap:6px}
+.pdp-qty-row{display:flex;align-items:center;gap:13px;margin-bottom:26px}
+.pdp-qty-ctrl{display:flex;align-items:center;border:1.5px solid var(--border);border-radius:10px;overflow:hidden}
+.pdp-qty-ctrl .qty-btn{width:38px;height:38px;border:none;background:#fff;font-size:17px}
+.pdp-qty-ctrl .qty-num{font-size:14.5px;font-weight:700;min-width:34px;text-align:center;border-left:1px solid var(--border);border-right:1px solid var(--border);height:38px;display:flex;align-items:center;justify-content:center;padding:0 7px}
+.pdp-btns{display:flex;gap:11px;margin-bottom:26px}
+.pdp-btn-buy{flex:1;padding:14px;background:var(--blue-dark);color:#fff;border:none;border-radius:28px;font-size:14.5px;font-weight:700;cursor:pointer;transition:.2s}
+.pdp-btn-buy:hover{background:var(--blue-mid)}
+.pdp-btn-cart{flex:1;padding:14px;background:#fff;color:var(--text);border:1.5px solid var(--border);border-radius:28px;font-size:14.5px;font-weight:700;cursor:pointer;transition:.2s}
+.pdp-btn-cart:hover{border-color:var(--text)}
+.pdp-delivery{background:var(--bg-light);border-radius:13px;padding:18px}
+.pdp-delivery-item{display:flex;align-items:flex-start;gap:13px;padding:11px 0;border-bottom:1px solid var(--border)}
+.pdp-delivery-item:last-child{border:none;padding-bottom:0}
+.pdp-delivery-item i{color:var(--accent);margin-top:2px;font-size:15px;width:18px;flex-shrink:0}
+.pdp-delivery-item h5{font-size:13px;font-weight:700;margin-bottom:2px;color:var(--text)}
+.pdp-delivery-item p{font-size:12px;color:var(--text-muted);line-height:1.5}
+.pdp-related h3{font-size:19px;font-weight:700;margin-bottom:22px;border-top:1px solid var(--border);padding-top:44px;color:var(--text)}
+.pdp-related-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+
+/* PRICE RANGE NOTE */
+.price-note{font-size:11px;color:var(--text-muted);font-weight:400;margin-left:4px}
+
+/* TOAST */
+.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--blue-dark);color:#fff;padding:12px 22px;border-radius:28px;font-size:13px;font-weight:600;z-index:999;transition:.35s;white-space:nowrap;box-shadow:0 6px 24px rgba(0,0,0,.2);opacity:0;max-width:90vw;text-align:center}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+
+/* WA FLOAT */
+.wa-float{position:fixed;bottom:26px;right:26px;width:52px;height:52px;background:#25d366;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:24px;box-shadow:0 4px 20px rgba(37,211,102,.4);z-index:400;transition:.2s}
+.wa-float:hover{transform:scale(1.1)}
+
+/* SEARCH RESULT */
+#section-all{display:none}
+
+/* RESPONSIVE */
+@media(max-width:1100px){
+  .products-grid{grid-template-columns:repeat(3,1fr)}
+  .brands-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-inner{grid-template-columns:1fr 1fr 1fr}
+  .pdp-related-grid{grid-template-columns:repeat(3,1fr)}
+  .about-grid{gap:36px}
+  .location-grid{grid-template-columns:1fr}
+}
+@media(max-width:820px){
+  nav,.search-bar{display:none}
+  .hamburger{display:flex}
+  .mobile-nav{display:block}
+  .hero-inner{flex-direction:column;padding:36px 20px 40px;gap:24px;text-align:center}
+  .hero-text .hero-body{max-width:100%}
+  .hero-actions{justify-content:center}
+  .hero-img{max-width:320px;justify-content:center}
+  .products-grid{grid-template-columns:repeat(2,1fr)}
+  .stats-inner{grid-template-columns:repeat(2,1fr)}
+  .brands-grid{grid-template-columns:1fr 1fr}
+  .services-grid{grid-template-columns:1fr 1fr}
+  .reviews-grid{grid-template-columns:1fr}
+  .trust-inner{gap:14px}
+  .footer-inner{grid-template-columns:1fr 1fr}
+  .blue-banner{flex-direction:column;padding:32px 22px}
+  .delivery-inner{flex-direction:column;text-align:center}
+  .about-grid{grid-template-columns:1fr}
+  .about-stats{grid-template-columns:1fr 1fr}
+  .faq-cta{flex-direction:column;text-align:center}
+  .faq-cta-btn{width:100%;justify-content:center}
+}
+@media(max-width:520px){
+  .section{padding:28px 14px}
+  .about-section,.location-section,.faq-section{padding:40px 14px}
+  header{padding:0 14px}
+  .products-grid{grid-template-columns:1fr 1fr}
+  .brands-grid{grid-template-columns:1fr 1fr}
+  .services-grid{grid-template-columns:1fr}
+  .cart-drawer{width:100vw}
+  footer{padding:36px 14px 0}
+  .footer-inner{grid-template-columns:1fr;gap:22px}
+  .pdp-main{grid-template-columns:1fr}
+  .pdp-related-grid{grid-template-columns:1fr 1fr}
+  .pdp-btns{flex-direction:column}
+  .stats-inner{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div style="display:flex;align-items:center;gap:6px"><i class="fa-brands fa-whatsapp"></i> +263 71 818 8800</div>
+  <div class="topbar-center">Delivering Across Zimbabwe Within 24 Hours &nbsp;|&nbsp; <a href="#deals">View Today's Deals</a></div>
+  <div class="topbar-right" style="font-size:11.5px;color:rgba(255,255,255,.7)">Harare, Zimbabwe</div>
+</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="hamburger" onclick="toggleMob()"><span></span><span></span><span></span></div>
+    <a href="#" class="logo">
+      <div class="logo-icon">NLU</div>
+      <div class="logo-text">New Level Unlocked<span>Premium Tech Zimbabwe</span></div>
+    </a>
+    <nav>
+      <a href="#section-laptops" class="nav-link"><i class="fa fa-laptop" style="font-size:11px"></i> Laptops</a>
+      <a href="#section-phones" class="nav-link"><i class="fa fa-mobile-screen" style="font-size:11px"></i> Phones</a>
+      <a href="#section-networking" class="nav-link"><i class="fa fa-wifi" style="font-size:11px"></i> Networking</a>
+      <a href="#section-accessories" class="nav-link"><i class="fa fa-headphones" style="font-size:11px"></i> Accessories</a>
+      <a href="#about" class="nav-link"><i class="fa fa-info-circle" style="font-size:11px"></i> About</a>
+    </nav>
+    <div class="search-bar">
+      <input type="text" placeholder="Search products…" id="searchInput" onkeyup="handleSearch(event)"/>
+      <button><i class="fa fa-search"></i></button>
+    </div>
+    <div class="header-actions">
+      <button class="header-btn" onclick="toggleCart()">
+        <i class="fa fa-shopping-cart"></i> Cart
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <a href="https://wa.me/263718188800" target="_blank" class="wa-nav-btn"><i class="fa-brands fa-whatsapp"></i> Chat</a>
+    </div>
+  </div>
+</header>
+
+<!-- MOBILE NAV -->
+<div class="overlay" id="overlay" onclick="closeMob()"></div>
+<div class="mobile-nav" id="mobileNav">
+  <button class="mobile-nav-close" onclick="closeMob()"><i class="fa fa-times"></i></button>
+  <div class="logo" style="margin-bottom:22px">
+    <div class="logo-icon" style="width:38px;height:38px;font-size:13px">NLU</div>
+    <div class="logo-text" style="font-size:13.5px">New Level Unlocked</div>
+  </div>
+  <a href="#section-laptops" onclick="closeMob()">All Laptops</a>
+  <a href="#section-lenovo" onclick="closeMob()">Lenovo</a>
+  <a href="#section-dell" onclick="closeMob()">Dell</a>
+  <a href="#section-hp" onclick="closeMob()">HP</a>
+  <a href="#section-asus" onclick="closeMob()">Asus</a>
+  <a href="#section-acer" onclick="closeMob()">Acer</a>
+  <a href="#section-macbook" onclick="closeMob()">MacBooks</a>
+  <a href="#section-msi" onclick="closeMob()">MSI & Other</a>
+  <a href="#section-desktops" onclick="closeMob()">Desktops & Gaming</a>
+  <a href="#section-phones" onclick="closeMob()">Phones & Tablets</a>
+  <a href="#section-networking" onclick="closeMob()">Networking</a>
+  <a href="#section-storage" onclick="closeMob()">Storage</a>
+  <a href="#section-accessories" onclick="closeMob()">Electronics & Accessories</a>
+  <a href="#about" onclick="closeMob()">About Us</a>
+  <a href="#faq" onclick="closeMob()">FAQ</a>
+  <a href="#contact" onclick="closeMob()">Contact</a>
+  <a href="https://wa.me/263718188800" target="_blank" style="color:#25d366;font-weight:700"><i class="fa-brands fa-whatsapp" style="margin-right:8px"></i>WhatsApp Us</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-badge"><div class="dot"></div><span>In Stock · Fast Delivery Harare</span></div>
+      <h1>Tech That Takes You To <em>The Next Level</em></h1>
+      <p class="hero-body">Quality laptops, phones, networking, and tech accessories at honest prices. Dell, HP, Lenovo, Apple, Asus, Acer — all in stock and delivered across Zimbabwe within 24 hours.</p>
+      <div class="hero-actions">
+        <button class="btn-primary" onclick="scrollToId('section-laptops')"><i class="fa fa-laptop"></i> &nbsp;Browse Laptops</button>
+        <a href="https://wa.me/263718188800?text=Hello!%20I%20want%20to%20browse%20products." target="_blank" class="btn-primary" style="background:rgba(37,211,102,.15);border-color:rgba(37,211,102,.7);color:#fff"><i class="fa-brands fa-whatsapp"></i> &nbsp;WhatsApp Us</a>
+      </div>
+    </div>
+    <div class="hero-img">
+      <img src="bgxx-removebg-preview.png" alt="New Level Unlocked"/>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <div class="trust-inner">
+    <div class="trust-item"><i class="fa fa-truck"></i> Free delivery on orders $200+</div>
+    <div class="trust-item"><i class="fa fa-shield-halved"></i> Warranty on all products</div>
+    <div class="trust-item"><i class="fa fa-rotate-left"></i> Easy returns</div>
+    <div class="trust-item"><i class="fa fa-headset"></i> 24/7 WhatsApp support</div>
+    <div class="trust-item"><i class="fa fa-lock"></i> Secure EcoCash &amp; Visa</div>
+  </div>
+</div>
+
+<!-- CATEGORY NAV -->
+<section class="section" style="padding:24px;border-bottom:1px solid var(--border)">
+  <div class="section-inner">
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+      <button class="cat-nav-btn" onclick="scrollToId('section-laptops')"><i class="fa fa-laptop"></i> All Laptops</button>
+      <button class="cat-nav-btn" onclick="scrollToId('section-lenovo')"><i class="fa fa-computer"></i> Lenovo</button>
+      <button class="cat-nav-btn" onclick="scrollToId('section-dell')"><i class="fa fa-computer"></i> Dell</button>
+      <button class="cat-nav-btn" onclick="scrollToId('section-hp')"><i class="fa fa-computer"></i> HP</button>
+      <button class="cat-nav-btn" onclick="scrollToId('section-asus')"><i class="fa fa-computer"></i> Asus</button>
+      <button class="cat-nav-btn" onclick="scrollToId('section-acer')"><i class="fa fa-computer"></i> Acer</button>
+      <button class="cat-nav-btn" onclick="scrollToId('section-macbook')"><i class="fa fa-apple"></i> MacBooks</button>
+      <button class="cat-nav-btn" onclick="scrollToId('section-msi')"><i class="fa fa-gamepad"></i> MSI & Other</button>
+      <button class="cat-nav-btn" onclick="scrollToId('section-desktops')"><i class="fa fa-desktop"></i> Desktops</button>
+      <button class="cat-nav-btn" onclick="scrollToId('section-phones')"><i class="fa fa-mobile-screen"></i> Phones</button>
+      <button class="cat-nav-btn" onclick="scrollToId('section-networking')"><i class="fa fa-wifi"></i> Networking</button>
+      <button class="cat-nav-btn" onclick="scrollToId('section-storage')"><i class="fa fa-hard-drive"></i> Storage</button>
+      <button class="cat-nav-btn" onclick="scrollToId('section-accessories')"><i class="fa fa-headphones"></i> Electronics</button>
+    </div>
+  </div>
+</section>
+
+<!-- SEARCH RESULTS -->
+<section class="section" id="section-all" style="background:var(--bg-light)">
+  <div class="section-inner">
+    <div class="cat-section-header">
+      <h2><i class="fa fa-search"></i> Search Results</h2>
+      <span class="view-all" onclick="clearSearch()">Clear Search</span>
+    </div>
+    <div class="products-grid" id="allGrid"></div>
+  </div>
+</section>
+
+<!-- ALL LAPTOPS -->
+<section class="section" id="section-laptops">
+  <div class="section-inner">
+    <div class="cat-section-header">
+      <h2><i class="fa fa-laptop"></i> All Laptops</h2>
+      <a href="https://wa.me/263718188800?text=Hi!%20I%20need%20help%20choosing%20a%20laptop." target="_blank" class="view-all">Get Help Choosing</a>
+    </div>
+    <div class="products-grid" id="allLaptopsGrid"></div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-banner">
+  <div class="stats-inner">
+    <div class="stat-card"><div class="stat-num">500<span>+</span></div><div class="stat-label">Happy customers</div></div>
+    <div class="stat-card"><div class="stat-num">200<span>+</span></div><div class="stat-label">Products available</div></div>
+    <div class="stat-card"><div class="stat-num">24<span>h</span></div><div class="stat-label">Delivery time</div></div>
+    <div class="stat-card"><div class="stat-num">5<span>★</span></div><div class="stat-label">Average rating</div></div>
+  </div>
+</div>
+
+<!-- LENOVO -->
+<section class="section" id="section-lenovo" style="background:var(--bg-light)">
+  <div class="section-inner">
+    <div class="cat-section-header">
+      <h2><i class="fa fa-laptop"></i> Lenovo Laptops</h2>
+      <a href="https://wa.me/263718188800?text=Hi!%20I%20want%20to%20see%20all%20Lenovo%20laptops." target="_blank" class="view-all">Enquire on WhatsApp</a>
+    </div>
+    <div class="products-grid" id="lenovoGrid"></div>
+  </div>
+</section>
+
+<!-- DELL -->
+<section class="section" id="section-dell">
+  <div class="section-inner">
+    <div class="cat-section-header">
+      <h2><i class="fa fa-laptop"></i> Dell Laptops</h2>
+      <a href="https://wa.me/263718188800?text=Hi!%20I%20want%20to%20see%20all%20Dell%20laptops." target="_blank" class="view-all">Enquire on WhatsApp</a>
+    </div>
+    <div class="products-grid" id="dellGrid"></div>
+  </div>
+</section>
+
+<!-- DEAL BANNER -->
+<section class="section" style="background:var(--bg-light)">
+  <div class="section-inner">
+    <div class="blue-banner">
+      <div class="blue-banner-text">
+        <div class="eyebrow" style="color:rgba(255,255,255,.6);background:rgba(255,255,255,.12);padding:5px 14px;border-radius:20px;margin-bottom:16px">Limited Time</div>
+        <h2>Get 5% Cash Back<br/>on orders $200+</h2>
+        <p>Buy more and save more with New Level Unlocked. Quality tech at honest prices — that's our promise to Zimbabwe.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px">
+          <a href="https://wa.me/263718188800?text=Hi!%20I%20want%20to%20place%20an%20order." target="_blank" class="btn-primary"><i class="fa fa-bolt"></i> &nbsp;Order Now</a>
+          <a href="https://wa.me/263718188800" target="_blank" class="btn-outline"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+        </div>
+      </div>
+      <div class="blue-banner-img">
+        <img src="Dell Latitude 5440.jpg" alt="Laptop Deal"/>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HP -->
+<section class="section" id="section-hp">
+  <div class="section-inner">
+    <div class="cat-section-header">
+      <h2><i class="fa fa-laptop"></i> HP Laptops</h2>
+      <a href="https://wa.me/263718188800?text=Hi!%20I%20want%20to%20see%20all%20HP%20laptops." target="_blank" class="view-all">Enquire on WhatsApp</a>
+    </div>
+    <div class="products-grid" id="hpGrid"></div>
+  </div>
+</section>
+
+<!-- ASUS -->
+<section class="section" id="section-asus" style="background:var(--bg-light)">
+  <div class="section-inner">
+    <div class="cat-section-header">
+      <h2><i class="fa fa-laptop"></i> Asus Laptops</h2>
+      <a href="https://wa.me/263718188800?text=Hi!%20I%20want%20to%20see%20all%20Asus%20laptops." target="_blank" class="view-all">Enquire on WhatsApp</a>
+    </div>
+    <div class="products-grid" id="asusGrid"></div>
+  </div>
+</section>
+
+<!-- ACER -->
+<section class="section" id="section-acer">
+  <div class="section-inner">
+    <div class="cat-section-header">
+      <h2><i class="fa fa-laptop"></i> Acer Laptops</h2>
+      <a href="https://wa.me/263718188800?text=Hi!%20I%20want%20to%20see%20all%20Acer%20laptops." target="_blank" class="view-all">Enquire on WhatsApp</a>
+    </div>
+    <div class="products-grid" id="acerGrid"></div>
+  </div>
+</section>
+
+<!-- MACBOOKS -->
+<section class="section" id="section-macbook" style="background:var(--bg-light)">
+  <div class="section-inner">
+    <div class="cat-section-header">
+      <h2><i class="fa fa-apple"></i> MacBooks</h2>
+      <a href="https://wa.me/263718188800?text=Hi!%20I%20want%20to%20see%20all%20MacBooks." target="_blank" class="view-all">Enquire on WhatsApp</a>
+    </div>
+    <div class="products-grid" id="macbookGrid"></div>
+  </div>
+</section>
+
+<!-- MSI & OTHER -->
+<section class="section" id="section-msi">
+  <div class="section-inner">
+    <div class="cat-section-header">
+      <h2><i class="fa fa-gamepad"></i> MSI &amp; Other Brands</h2>
+      <a href="https://wa.me/263718188800?text=Hi!%20I%20want%20to%20see%20MSI%20and%20other%20laptops." target="_blank" class="view-all">Enquire on WhatsApp</a>
+    </div>
+    <div class="products-grid" id="msiGrid"></div>
+  </div>
+</section>
+
+<!-- DESKTOPS & GAMING -->
+<section class="section" id="section-desktops" style="background:var(--bg-light)">
+  <div class="section-inner">
+    <div class="cat-section-header">
+      <h2><i class="fa fa-desktop"></i> Desktops &amp; Gaming PCs</h2>
+      <a href="https://wa.me/263718188800?text=Hi!%20I%20want%20to%20see%20desktops%20and%20gaming%20PCs." target="_blank" class="view-all">Enquire on WhatsApp</a>
+    </div>
+    <div class="products-grid" id="desktopsGrid"></div>
+  </div>
+</section>
+
+<!-- PHONES & TABLETS -->
+<section class="section" id="section-phones">
+  <div class="section-inner">
+    <div class="cat-section-header">
+      <h2><i class="fa fa-mobile-screen"></i> Phones &amp; Tablets</h2>
+      <a href="https://wa.me/263718188800?text=Hi!%20I%20want%20to%20see%20phones%20and%20tablets." target="_blank" class="view-all">Enquire on WhatsApp</a>
+    </div>
+    <div class="products-grid" id="phonesGrid"></div>
+  </div>
+</section>
+
+<!-- NETWORKING -->
+<section class="section" id="section-networking" style="background:var(--bg-light)">
+  <div class="section-inner">
+    <div class="cat-section-header">
+      <h2><i class="fa fa-wifi"></i> Networking &amp; Internet</h2>
+      <a href="https://wa.me/263718188800?text=Hi!%20I%20want%20to%20see%20networking%20products." target="_blank" class="view-all">Enquire on WhatsApp</a>
+    </div>
+    <div class="products-grid" id="networkingGrid"></div>
+  </div>
+</section>
+
+<!-- STORAGE -->
+<section class="section" id="section-storage">
+  <div class="section-inner">
+    <div class="cat-section-header">
+      <h2><i class="fa fa-hard-drive"></i> Storage</h2>
+      <a href="https://wa.me/263718188800?text=Hi!%20I%20want%20to%20see%20storage%20products." target="_blank" class="view-all">Enquire on WhatsApp</a>
+    </div>
+    <div class="products-grid" id="storageGrid"></div>
+  </div>
+</section>
+
+<!-- ELECTRONICS & ACCESSORIES -->
+<section class="section" id="section-accessories" style="background:var(--bg-light)">
+  <div class="section-inner">
+    <div class="cat-section-header">
+      <h2><i class="fa fa-headphones"></i> Electronics &amp; Accessories</h2>
+      <a href="https://wa.me/263718188800?text=Hi!%20I%20want%20to%20see%20electronics%20and%20accessories." target="_blank" class="view-all">Enquire on WhatsApp</a>
+    </div>
+    <div class="products-grid" id="accessoriesGrid"></div>
+  </div>
+</section>
+
+<!-- BRANDS -->
+<section class="section">
+  <div class="section-inner">
+    <h2 class="section-title">Shop by Brand</h2>
+    <div class="brands-grid" id="brandsGrid"></div>
+  </div>
+</section>
+
+<!-- DELIVERY BAND -->
+<div class="delivery-band">
+  <div class="delivery-inner">
+    <div class="delivery-text">
+      <h2>Free Delivery Across Zimbabwe</h2>
+      <p>Orders above $200 qualify for free delivery. We deliver to Harare, Bulawayo, and nationwide within 24 hours.</p>
+    </div>
+    <div>
+      <a href="https://wa.me/263718188800?text=Hi!%20I%20want%20to%20place%20an%20order." target="_blank" class="btn-white"><i class="fa-brands fa-whatsapp"></i> Order via WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="about-section" id="about">
+  <div class="about-inner">
+    <div class="about-grid">
+      <div>
+        <div class="about-label"><i class="fa fa-info-circle"></i> About Us</div>
+        <h2 class="about-heading">Zimbabwe's Most Trusted <span>Tech Store</span></h2>
+        <p class="about-lead">New Level Unlocked is Zimbabwe's go-to source for quality, affordable tech. We specialise in laptops, phones, networking, and accessories, sourced from trusted suppliers and delivered with care.</p>
+        <p class="about-lead">Whether you're a student, professional, or gamer — we have the right device at the right price, backed by real support over WhatsApp.</p>
+        <div class="about-stats">
+          <div class="about-stat"><div class="about-stat-num">500<sup>+</sup></div><div class="about-stat-label">Happy Customers</div></div>
+          <div class="about-stat"><div class="about-stat-num">5<sup>★</sup></div><div class="about-stat-label">Average Rating</div></div>
+          <div class="about-stat"><div class="about-stat-num">24<sup>/7</sup></div><div class="about-stat-label">WhatsApp Support</div></div>
+          <div class="about-stat"><div class="about-stat-num">24<sup>h</sup></div><div class="about-stat-label">Nationwide Delivery</div></div>
+        </div>
+        <a href="https://wa.me/263718188800" target="_blank" class="btn-primary-solid"><i class="fa-brands fa-whatsapp"></i> &nbsp;Chat With Us</a>
+      </div>
+      <div class="about-pillars">
+        <div class="about-pillar"><div class="about-pillar-icon" style="background:#dbeafe"><i class="fa fa-location-dot" style="color:#0a2a5e"></i></div><div><h4>Based in Harare, Zimbabwe</h4><p>We deliver nationwide. Local pickup available in Harare for your convenience.</p></div></div>
+        <div class="about-pillar"><div class="about-pillar-icon" style="background:#dcfce7"><i class="fa fa-bolt" style="color:#166534"></i></div><div><h4>Fast 24-Hour Turnaround</h4><p>Most orders delivered within 24 hours. WhatsApp us to confirm availability first.</p></div></div>
+        <div class="about-pillar"><div class="about-pillar-icon" style="background:#fef9c3"><i class="fa fa-shield-halved" style="color:#854d0e"></i></div><div><h4>Warranty & After-Sales Support</h4><p>All products come with warranty and ongoing after-sales support via WhatsApp.</p></div></div>
+        <div class="about-pillar"><div class="about-pillar-icon" style="background:#ffe4e6"><i class="fa fa-tag" style="color:#c0392b"></i></div><div><h4>Honest Prices, No Hidden Costs</h4><p>We cut out middlemen so you get the best tech at the fairest price in Zimbabwe.</p></div></div>
+        <div class="about-pillar"><div class="about-pillar-icon" style="background:#f3e8ff"><i class="fa fa-headset" style="color:#7c3aed"></i></div><div><h4>Real People, Real Support</h4><p>Available on WhatsApp 24/7. No bots — just fast, friendly help from our team.</p></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="section">
+  <div class="section-inner">
+    <h2 class="section-title">Our Services</h2>
+    <div class="services-grid">
+      <div class="service-card"><div class="service-top"><div class="svc-ico"><i class="fa fa-laptop"></i></div><h3>Laptop Sales</h3><p>Dell, HP, Lenovo, Asus, Acer, Apple and more. Ex-UK, refurbished, and brand new units at competitive prices.</p></div></div>
+      <div class="service-card"><div class="service-top"><div class="svc-ico"><i class="fa fa-mobile-screen"></i></div><h3>Phone Sales</h3><p>iPhone, Samsung and more. Tested, clean devices with good battery life and no issues.</p></div></div>
+      <div class="service-card"><div class="service-top"><div class="svc-ico"><i class="fa fa-wifi"></i></div><h3>Networking & Internet</h3><p>5G routers, Starlink Mini kits, Mifi hotspots and more. Get connected across Zimbabwe.</p></div></div>
+      <div class="service-card"><div class="service-top"><div class="svc-ico"><i class="fa fa-globe"></i></div><h3>Web Development</h3><p>Professional websites for your business. Full price $35 including SEO, domain setup at $5/year extra.</p></div></div>
+      <div class="service-card"><div class="service-top"><div class="svc-ico"><i class="fa fa-video"></i></div><h3>CCTV Installation</h3><p>Security camera installation for homes and businesses. Customized packages available. Call for quote.</p></div></div>
+      <div class="service-card"><div class="service-top"><div class="svc-ico"><i class="fa fa-truck"></i></div><h3>Nationwide Delivery</h3><p>Fast, reliable delivery across Zimbabwe. EcoCash, bank transfer, and cash on delivery accepted.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="section" style="background:var(--bg-light)" id="reviews">
+  <div class="section-inner">
+    <h2 class="section-title">What Customers Say</h2>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">"Got my HP EliteBook delivered the next day, exactly as described. The condition was perfect and the price was way better than anywhere else in Harare. Will definitely buy again!"</div>
+        <div class="reviewer"><div class="reviewer-avatar" style="background:#0a2a5e">T</div><div><div class="reviewer-name">Tatenda M.</div><div class="reviewer-loc">Harare, Zimbabwe</div><div class="review-verified"><i class="fa fa-circle-check"></i> Verified Purchase</div></div></div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">"The Dell Latitude I bought is working great. Communication over WhatsApp was fast and the laptop arrived in perfect condition. Highly recommend New Level Unlocked!"</div>
+        <div class="reviewer"><div class="reviewer-avatar" style="background:#1a4a8a">C</div><div><div class="reviewer-name">Chiedza K.</div><div class="reviewer-loc">Bulawayo, Zimbabwe</div><div class="review-verified"><i class="fa fa-circle-check"></i> Verified Purchase</div></div></div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <div class="review-text">"Amazing service! Ordered AirPods and a laptop bag, got both delivered same day in Harare. New Level Unlocked is genuinely the best tech shop I've found in Zimbabwe."</div>
+        <div class="reviewer"><div class="reviewer-avatar" style="background:#00b4d8">M</div><div><div class="reviewer-name">Munashe D.</div><div class="reviewer-loc">Harare, Zimbabwe</div><div class="review-verified"><i class="fa fa-circle-check"></i> Verified Purchase</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<div class="faq-section" id="faq">
+  <div class="faq-inner">
+    <div class="faq-header"><h2>Frequently Asked Questions</h2><p>Everything you need to know before placing your order.</p></div>
+    <div class="faq-list" id="faqList"></div>
+    <div class="faq-cta">
+      <div class="faq-cta-text"><h4>Still have a question?</h4><p>Our team is available 24/7 on WhatsApp. We respond fast — usually within minutes.</p></div>
+      <button class="faq-cta-btn" onclick="window.open('https://wa.me/263718188800?text=Hi!%20I%20have%20a%20question.','_blank')"><i class="fa-brands fa-whatsapp"></i> Chat With Us</button>
+    </div>
+  </div>
+</div>
+
+<!-- LOCATION -->
+<div class="location-section" id="contact">
+  <div class="location-inner">
+    <div class="location-header"><h2>Find Us in Harare</h2><p>Based in Harare, Zimbabwe. We serve customers nationwide through fast, reliable delivery.</p></div>
+    <div class="location-grid">
+      <div class="location-map-wrap">
+        <i class="fa fa-location-dot"></i>
+        <div class="map-label">Harare, Zimbabwe</div>
+        <div class="map-sub">Delivering Nationwide</div>
+        <a href="https://maps.google.com/?q=Harare+Zimbabwe" target="_blank" class="btn-dark-outline">Open in Maps</a>
+      </div>
+      <div class="location-details">
+        <div class="location-card"><div class="location-card-icon"><i class="fa fa-location-dot"></i></div><div><h4>Our Location</h4><p>Harare, Zimbabwe<br/>Delivering nationwide within 24 hours</p></div></div>
+        <div class="location-card"><div class="location-card-icon"><i class="fa fa-phone"></i></div><div><h4>Phone / WhatsApp</h4><a href="https://wa.me/263718188800">+263 71 818 8800</a><p style="margin-top:2px">Fastest way to order or ask questions</p></div></div>
+        <div class="location-card"><div class="location-card-icon"><i class="fa fa-clock"></i></div><div><h4>Business Hours</h4><p>Mon – Sat: 08:00 – 18:00<br/>WhatsApp available 24/7</p></div></div>
+        <div class="location-card"><div class="location-card-icon"><i class="fa fa-credit-card"></i></div><div><h4>Payments Accepted</h4><p>EcoCash &middot; Visa &middot; MasterCard &middot; Bank Transfer &middot; Cash</p></div></div>
+        <div class="wa-cta-block">
+          <div class="wa-cta-icon"><i class="fa-brands fa-whatsapp"></i></div>
+          <div class="wa-cta-text"><strong>Chat with us on WhatsApp</strong><span>Fast replies. Order, ask questions, or track delivery.</span></div>
+          <a href="https://wa.me/263718188800?text=Hi!%20I%20would%20like%20to%20enquire." target="_blank"><button class="wa-cta-btn">Chat Now</button></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <a href="#" class="logo">
+        <div class="logo-icon">NLU</div>
+        <div class="logo-text">New Level Unlocked<span>Premium Tech Zimbabwe</span></div>
+      </a>
+      <p>Quality laptops, phones, networking, and tech accessories at honest prices. Delivering across Zimbabwe with speed and care.</p>
+      <div class="footer-payments">
+        <h5>Accepted Payments</h5>
+        <div class="pay-icons">
+          <span class="pay-badge">EcoCash</span><span class="pay-badge">Visa</span><span class="pay-badge">MC</span><span class="pay-badge">ZimSwitch</span><span class="pay-badge">Cash</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-col"><h4>Laptops</h4><ul>
+      <li><a href="#section-lenovo">Lenovo</a></li>
+      <li><a href="#section-dell">Dell</a></li>
+      <li><a href="#section-hp">HP</a></li>
+      <li><a href="#section-asus">Asus</a></li>
+      <li><a href="#section-acer">Acer</a></li>
+      <li><a href="#section-macbook">MacBooks</a></li>
+      <li><a href="#section-msi">MSI & Other</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>More Products</h4><ul>
+      <li><a href="#section-desktops">Desktops & Gaming</a></li>
+      <li><a href="#section-phones">Phones & Tablets</a></li>
+      <li><a href="#section-networking">Networking</a></li>
+      <li><a href="#section-storage">Storage</a></li>
+      <li><a href="#section-accessories">Electronics</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Company</h4><ul>
+      <li><a href="#about">About Us</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="https://wa.me/263718188800">WhatsApp</a></li>
+    </ul></div>
+    <div class="footer-col"><h4>Support</h4><ul>
+      <li><a href="https://wa.me/263718188800">Track Orders</a></li>
+      <li><a href="https://wa.me/263718188800">Returns</a></li>
+      <li><a href="https://wa.me/263718188800">Warranty</a></li>
+      <li><a href="#faq">Help Center</a></li>
+      <li><a href="#contact">Harare, Zimbabwe</a></li>
+    </ul></div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-links"><a href="#">Privacy Policy</a><a href="#">Terms of Service</a><a href="#">Help Center</a></div>
+    <div class="footer-copy">© 2025 New Level Unlocked · Zimbabwe. All Rights Reserved.</div>
+  </div>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <h3><i class="fa fa-shopping-cart"></i> Your Cart</h3>
+    <button class="cart-close" onclick="toggleCart()"><i class="fa fa-times"></i></button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty" id="cartEmpty"><i class="fa fa-shopping-cart"></i><p style="font-size:14px;font-weight:600;margin-bottom:5px;color:var(--text-light)">Your cart is empty</p><p style="font-size:12.5px">Add products to get started</p></div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total"><span>Total</span><span id="cartTotal">$0.00</span></div>
+    <button class="btn-checkout" onclick="checkout()">Order via WhatsApp</button>
+  </div>
+</div>
+<div class="overlay" id="cartOverlay" onclick="toggleCart()"></div>
+
+<!-- PDP -->
+<div class="pdp-page" id="pdpPage">
+  <div class="pdp-topbar">
+    <button class="pdp-back" onclick="closePDP()"><i class="fa fa-arrow-left"></i> Back</button>
+    <div class="pdp-breadcrumb">Home › <span id="pdpBreadCat"></span> › <span id="pdpBreadName"></span></div>
+  </div>
+  <div class="pdp-inner">
+    <div class="pdp-main">
+      <div>
+        <div class="pdp-main-img"><img id="pdpMainImg" src="" alt=""/></div>
+        <div class="pdp-thumbs" id="pdpThumbs"></div>
+      </div>
+      <div id="pdpInfo"></div>
+    </div>
+    <div id="pdpRelated"></div>
+  </div>
+</div>
+
+<a href="https://wa.me/263718188800" target="_blank" class="wa-float"><i class="fa-brands fa-whatsapp"></i></a>
+<div class="toast" id="toast"></div>
+
+<script>
+const UNS='https://images.unsplash.com/photo-';
+const imgs={
+  // --- DELL (local photos) ---
+  dell1:"Dell 3150 (1).jpg",dell2:"Dell 3150.jpg",dell3:"Dell 7390.jpg",
+  dell4:"Dell Laptop 3190.jpg",dell5:"Dell Latitude 3120 x360.jpg",dell6:"Dell Latitude 5440.jpg",
+  // --- HP (local photos) ---
+  hp1:"HP 640 840.jpg",hp2:"HP 830 G3.jpg",hp3:"HP EliteBook (New Boxed).jpg",
+  hp4:"HP EliteBook 820.jpg",hp5:"HP EliteBook 840 G5 Core i5.jpg",hp6:"HP EliteBook 840 G5.jpg",
+  hp7:"HP ProBook 11EE G5.jpg",hp8:"HP ProBook 640 820 G2.jpg",
+  // --- LENOVO (local photos) ---
+  len1:"Lenovo T440s.jpg",len2:"Lenovo T450s.jpg",len3:"Lenovo ThinkPad 100e.jpg",
+  len4:"Lenovo ThinkPad X1 Carbon.jpg",len5:"Lenovo ThinkPad Yoga (1).jpg",
+  len6:"Lenovo ThinkPad Yoga 11e (1).jpg",len7:"Lenovo ThinkPad Yoga 11e.jpg",
+  len8:"Lenovo ThinkPad Yoga.jpg",len9:"Lenovo x250.jpg",
+  // --- PHONES (local photos) ---
+  sam1:"Samsung A05.jpg",sam2:"Samsung A06.jpg",sam3:"Samsung M13.jpg",
+  // --- TABLETS (local photos) ---
+  tab1:"Idino Notepad 8.jpg",tab2:"Amazon Tablet 8th Gen.jpg",
+  tab3:"C-Idea Tablet 6.1 Version.jpg",tab4:"C-Idea Tablet 8gb Plus.jpg",
+  // --- ACCESSORIES (local photos via stock) ---
+  acc1:UNS+'1583394838336-acd977736f90?w=400&q=80&auto=format&fit=crop',
+  acc2:UNS+'1523275335684-37898b6baf30?w=400&q=80&auto=format&fit=crop',
+  acc3:UNS+'1609592424305-2eba43e9a3a4?w=400&q=80&auto=format&fit=crop',
+  acc4:UNS+'1618384887929-16ec33fab9ef?w=400&q=80&auto=format&fit=crop',
+  // --- STOCK PHOTOS for brands without local images ---
+  lenovo_stock:UNS+'1588872657578-7efd1f1555ed?w=400&q=80&auto=format&fit=crop',
+  asus1:UNS+'1602080858428-57174f9431cf?w=400&q=80&auto=format&fit=crop',
+  asus2:UNS+'1603302576837-37561b2e2302?w=400&q=80&auto=format&fit=crop',
+  asus3:UNS+'1593642632559-0c6d3fc62b89?w=400&q=80&auto=format&fit=crop',
+  asus4:UNS+'1591370874773-6702e8f12fd8?w=400&q=80&auto=format&fit=crop',
+  acer1:UNS+'1588872657578-7efd1f1555ed?w=400&q=80&auto=format&fit=crop',
+  acer2:UNS+'1531297484001-80022131f5a1?w=400&q=80&auto=format&fit=crop',
+  acer3:UNS+'1496181133206-80ce9b88a853?w=400&q=80&auto=format&fit=crop',
+  mac1:UNS+'1517336714731-489689fd1ca8?w=400&q=80&auto=format&fit=crop',
+  mac2:UNS+'1496181133206-80ce9b88a853?w=400&q=80&auto=format&fit=crop',
+  msi1:UNS+'1603302576837-37561b2e2302?w=400&q=80&auto=format&fit=crop',
+  msi2:UNS+'1593640495253-23196b27a87f?w=400&q=80&auto=format&fit=crop',
+  desk1:UNS+'1593642632559-0c6d3fc62b89?w=400&q=80&auto=format&fit=crop',
+  desk2:UNS+'1591370874773-6702e8f12fd8?w=400&q=80&auto=format&fit=crop',
+  desk3:UNS+'1587614382346-4ec70e388b28?w=400&q=80&auto=format&fit=crop',
+  iphone1:UNS+'1510557880182-3d4d3cba35a5?w=400&q=80&auto=format&fit=crop',
+  samsung_tab:UNS+'1544244015-0df4b3ffc6b0?w=400&q=80&auto=format&fit=crop',
+  router1:UNS+'1606904825846-647c7e554b59?w=400&q=80&auto=format&fit=crop',
+  router2:UNS+'1592434134753-a70baf7e9197?w=400&q=80&auto=format&fit=crop',
+  starlink:UNS+'1614064641584-53fc6cccd3d8?w=400&q=80&auto=format&fit=crop',
+  ssd1:UNS+'1531297484001-80022131f5a1?w=400&q=80&auto=format&fit=crop',
+  ssd2:UNS+'1600267175161-cfaa711b4a81?w=400&q=80&auto=format&fit=crop',
+  hdd1:UNS+'1618384887929-16ec33fab9ef?w=400&q=80&auto=format&fit=crop',
+  speaker1:UNS+'1545454675-3531b543be5d?w=400&q=80&auto=format&fit=crop',
+  tv1:UNS+'1593359677879-a4bb92f829d1?w=400&q=80&auto=format&fit=crop',
+  echo1:UNS+'1543512214-318c7553f230?w=400&q=80&auto=format&fit=crop',
+  minipc1:UNS+'1591370874773-6702e8f12fd8?w=400&q=80&auto=format&fit=crop',
+  pwrbank1:UNS+'1609592424305-2eba43e9a3a4?w=400&q=80&auto=format&fit=crop',
+  powerstation:UNS+'1609592424305-2eba43e9a3a4?w=400&q=80&auto=format&fit=crop',
+  hp_generic:UNS+'1496181133206-80ce9b88a853?w=400&q=80&auto=format&fit=crop',
+  dell_generic:UNS+'1588872657578-7efd1f1555ed?w=400&q=80&auto=format&fit=crop',
+  len_generic:UNS+'1602080858428-57174f9431cf?w=400&q=80&auto=format&fit=crop',
+};
+
+const products=[
+  // ===================== LENOVO =====================
+  {id:1,name:"Lenovo Ideapad V15 G3",cat:"Lenovo",price:330,img:imgs.len_generic,desc:"12th Gen Intel processor. Modern everyday performance laptop with Full HD display.",badge:"New",colors:["#808080"],stock:3,reviews:22},
+  {id:2,name:"Lenovo Ideapad 1",cat:"Lenovo",price:150,img:imgs.lenovo_stock,desc:"14\" Full HD IPS display. Slim and lightweight, ideal for students.",badge:"Sale",colors:["#808080","#1a1a1a"],stock:5,reviews:34},
+  {id:3,name:"Lenovo Ideapad 10",cat:"Lenovo",price:150,img:imgs.len3,desc:"Compact and affordable Lenovo Ideapad. Great for everyday tasks and study.",badge:"Sale",colors:["#1a1a1a"],stock:6,reviews:28},
+  {id:4,name:"Lenovo Ideapad S145",cat:"Lenovo",price:260,old:300,img:imgs.len8,desc:"Reliable everyday laptop with various spec options. Decent battery life.",badge:"Sale",colors:["#808080","#1a1a1a"],stock:4,reviews:51},
+  {id:5,name:"Lenovo Ideapad 110",cat:"Lenovo",price:200,old:260,img:imgs.len5,desc:"Affordable Lenovo Ideapad 110. Multiple spec variants available.",badge:"Sale",colors:["#1a1a1a","#808080"],stock:5,reviews:63},
+  {id:6,name:"Lenovo Ideapad 3",cat:"Lenovo",price:380,old:450,img:imgs.len6,desc:"Lenovo Ideapad 3 series. Multiple spec options. Great all-rounder.",badge:"Sale",colors:["#808080","#1a1a1a"],stock:4,reviews:77},
+  {id:7,name:"Lenovo Ideapad 5 15ITL05",cat:"Lenovo",price:400,img:imgs.len7,desc:"Sleek modern design with excellent performance. Core i5 11th Gen.",badge:"New",colors:["#808080"],stock:2,reviews:19},
+  {id:8,name:"Lenovo ThinkPad X1 Carbon",cat:"Lenovo",price:190,old:250,img:imgs.len4,desc:"Ultra-light business ultrabook. Premium build quality. Ex-UK refurbished.",badge:"Sale",colors:["#1a1a1a"],stock:3,reviews:45},
+  {id:9,name:"Lenovo V15-G2 Core i5 11th Gen",cat:"Lenovo",price:260,img:imgs.len1,desc:"Lenovo V15 G2. Core i5 11th Gen. Great mid-range business laptop.",badge:"New",colors:["#808080","#1a1a1a"],stock:3,reviews:31},
+  {id:10,name:"Lenovo Ideapad V130-151KB",cat:"Lenovo",price:130,img:imgs.len2,desc:"Budget-friendly Lenovo Ideapad. Reliable for everyday tasks.",badge:"Sale",colors:["#1a1a1a"],stock:7,reviews:48},
+  {id:11,name:"Lenovo T440s",cat:"Lenovo",price:170,old:190,img:imgs.len1,desc:"Lenovo ThinkPad T440s. Reliable business laptop, good battery life.",badge:"Sale",colors:["#1a1a1a","#808080"],stock:4,reviews:58},
+  {id:12,name:"Lenovo T450s",cat:"Lenovo",price:190,old:210,img:imgs.len2,desc:"Lenovo ThinkPad T450s. Upgraded performance, sturdy build.",badge:"Sale",colors:["#1a1a1a","#808080"],stock:4,reviews:45},
+  {id:13,name:"Lenovo ThinkPad 100e",cat:"Lenovo",price:130,old:145,img:imgs.len3,desc:"Lenovo ThinkPad 100e. Budget-friendly, great for students.",badge:"Sale",colors:["#1a1a1a"],stock:7,reviews:62},
+  {id:14,name:"Lenovo ThinkPad Yoga",cat:"Lenovo",price:150,old:165,img:imgs.len8,desc:"Lenovo ThinkPad Yoga. 2-in-1 convertible, great for students.",badge:"Sale",colors:["#1a1a1a"],stock:6,reviews:73},
+  {id:15,name:"Lenovo ThinkPad Yoga 11e",cat:"Lenovo",price:140,old:155,img:imgs.len7,desc:"Compact 2-in-1 convertible, lightweight and durable.",badge:"Sale",colors:["#1a1a1a"],stock:5,reviews:44},
+  {id:16,name:"Lenovo x250",cat:"Lenovo",price:160,old:175,img:imgs.len9,desc:"Lenovo ThinkPad X250. Compact, lightweight, business ready.",badge:"Sale",colors:["#1a1a1a"],stock:5,reviews:39},
+
+  // ===================== DELL =====================
+  {id:20,name:"Dell Latitude 5440",cat:"Dell",price:400,old:430,img:imgs.dell6,desc:"Modern business ultrabook, fast SSD, great battery life.",badge:"New",colors:["#1a1a1a"],stock:3,reviews:34},
+  {id:21,name:"Dell Latitude 3120 x360",cat:"Dell",price:220,old:240,img:imgs.dell5,desc:"2-in-1 convertible, compact and reliable. Ex-UK.",badge:"Sale",colors:["#1a1a1a","#808080"],stock:5,reviews:48},
+  {id:22,name:"Dell 7390",cat:"Dell",price:280,old:310,img:imgs.dell3,desc:"Dell Latitude 7390. Slim business ultrabook. Ex-UK. Great battery life.",badge:"Sale",colors:["#1a1a1a","#808080"],stock:4,reviews:67},
+  {id:23,name:"Dell Laptop 3190",cat:"Dell",price:150,old:165,img:imgs.dell4,desc:"Compact student laptop. 4GB RAM (upgradable), 128GB SSD.",badge:"Sale",colors:["#808080"],stock:7,reviews:54},
+  {id:24,name:"Dell 3150",cat:"Dell",price:180,old:200,img:imgs.dell2,desc:"Dell Latitude 3150. Reliable everyday laptop, ideal for students.",badge:"Sale",colors:["#1a1a1a","#808080"],stock:6,reviews:112},
+  {id:25,name:"Dell Inspiron 3551",cat:"Dell",price:150,img:imgs.dell_generic,desc:"Dell Inspiron 3551. Affordable everyday laptop.",badge:"Sale",colors:["#1a1a1a"],stock:5,reviews:29},
+  {id:26,name:"Dell Inspiron 13",cat:"Dell",price:260,img:imgs.dell5,desc:"Slim Dell Inspiron 13. Compact and portable.",badge:"Sale",colors:["#808080"],stock:4,reviews:37},
+  {id:27,name:"Dell Inspiron 3580",cat:"Dell",price:310,old:400,img:imgs.dell6,desc:"Dell Inspiron 3580. Multiple spec variants available.",badge:"Sale",colors:["#1a1a1a","#808080"],stock:3,reviews:44},
+  {id:28,name:"Dell Inspiron 15 5510 Core i5",cat:"Dell",price:600,img:imgs.dell3,desc:"Dell Inspiron 15 5510. Core i5 10th Gen. Premium performance.",badge:"New",colors:["#808080"],stock:2,reviews:18},
+  {id:29,name:"Dell Latitude (Various Models)",cat:"Dell",price:315,old:420,img:imgs.dell1,desc:"Dell Latitude range. Various models and specs available. WhatsApp to enquire.",badge:"Sale",colors:["#1a1a1a","#808080"],stock:6,reviews:91},
+  {id:30,name:"Dell Vostro 7570",cat:"Dell",price:400,img:imgs.dell3,desc:"Dell Vostro 7570. Performance laptop for business and creative work.",badge:"New",colors:["#1a1a1a"],stock:2,reviews:15},
+  {id:31,name:"Dell Vostro 15",cat:"Dell",price:350,img:imgs.dell6,desc:"Dell Vostro 15. Reliable business laptop. Various specs available.",badge:"Sale",colors:["#808080"],stock:3,reviews:27},
+  {id:32,name:"Dell Optiplex 7460 AIO",cat:"Desktops",price:400,img:imgs.desk1,desc:"All-in-One Desktop. Core i5, 8GB RAM. Great for office and home use.",badge:"New",colors:["#1a1a1a"],stock:2,reviews:12},
+
+  // ===================== HP =====================
+  {id:40,name:"HP EliteBook 840 G5",cat:"HP",price:350,old:370,img:imgs.hp6,desc:"Core i5 8th Gen 8GB RAM. Premium build, long battery life.",badge:"Sale",colors:["#808080"],stock:3,reviews:95},
+  {id:41,name:"HP EliteBook 840 G5 Core i5",cat:"HP",price:380,old:410,img:imgs.hp5,desc:"Core i5, 8GB RAM, fingerprint reader. Business grade reliability.",badge:"New",colors:["#808080","#1a1a1a"],stock:2,reviews:29},
+  {id:42,name:"HP EliteBook 840 (Various Gen)",cat:"HP",price:305,old:350,img:imgs.hp4,desc:"HP EliteBook 840 range. Various generations available. WhatsApp to enquire.",badge:"Sale",colors:["#808080"],stock:5,reviews:66},
+  {id:43,name:"HP EliteBook 855 AMD Ryzen",cat:"HP",price:400,img:imgs.hp_generic,desc:"HP EliteBook 855 with AMD Ryzen processor. Powerful and efficient.",badge:"New",colors:["#808080"],stock:2,reviews:14},
+  {id:44,name:"HP EliteBook (New Boxed)",cat:"HP",price:850,old:900,img:imgs.hp3,desc:"Brand New sealed in box. Latest generation, full warranty.",badge:"New",colors:["#808080"],stock:2,reviews:18},
+  {id:45,name:"HP ProBook 820",cat:"HP",price:250,img:imgs.hp4,desc:"HP ProBook 820. Slim, lightweight, business-ready.",badge:"Sale",colors:["#808080"],stock:5,reviews:51},
+  {id:46,name:"HP ProBook 450",cat:"HP",price:450,old:650,img:imgs.hp8,desc:"HP ProBook 450. Various generations available. Reliable business performer.",badge:"Sale",colors:["#808080","#1a1a1a"],stock:4,reviews:78},
+  {id:47,name:"HP ProBook 650",cat:"HP",price:300,img:imgs.hp1,desc:"HP ProBook 650. Business grade with fingerprint reader. Ex-UK.",badge:"Sale",colors:["#808080","#1a1a1a"],stock:4,reviews:44},
+  {id:48,name:"HP ProBook 11EE G5",cat:"HP",price:230,old:255,img:imgs.hp7,desc:"Compact ProBook, ideal for students and everyday tasks.",badge:"Sale",colors:["#808080"],stock:4,reviews:51},
+  {id:49,name:"HP 255 (Various Gen)",cat:"HP",price:235,old:350,img:imgs.hp_generic,desc:"HP 255 series. Various generations and specs. Budget-friendly performance.",badge:"Sale",colors:["#808080"],stock:6,reviews:62},
+  {id:50,name:"HP 14 Core i3 7th Gen",cat:"HP",price:240,img:imgs.hp2,desc:"HP 14-inch laptop. Core i3 7th Gen. Portable and reliable.",badge:"Sale",colors:["#808080"],stock:4,reviews:37},
+  {id:51,name:"HP Pavilion x360 Convertible",cat:"HP",price:420,img:imgs.hp_generic,desc:"HP Pavilion x360 14-ek1001nx. 2-in-1 convertible. Touchscreen.",badge:"New",colors:["#808080","#c0c0c0"],stock:2,reviews:21},
+  {id:52,name:"HP Spectre x360 Convertible",cat:"HP",price:600,img:imgs.hp3,desc:"HP Spectre x360 14-EA0520. Premium ultrabook convertible.",badge:"New",colors:["#808080"],stock:1,reviews:9},
+  {id:53,name:"HP ZBook 15u Workstation",cat:"HP",price:400,img:imgs.hp_generic,desc:"HP ZBook 15u. Core i7 workstation. Powerful for heavy tasks.",badge:"New",colors:["#808080"],stock:2,reviews:11},
+  {id:54,name:"HP 260 G2 Mini Desktop",cat:"Desktops",price:250,img:imgs.desk2,desc:"HP 260 G2 Mini Desktop. Intel processor. Compact and energy efficient.",badge:"New",colors:["#1a1a1a"],stock:3,reviews:17},
+  {id:55,name:"HP 15-dw3xxx Core i3 11th Gen",cat:"HP",price:350,img:imgs.hp_generic,desc:"HP 15-dw3xxx. Core i3 11th Gen. Modern everyday laptop.",badge:"New",colors:["#808080"],stock:3,reviews:24},
+  {id:56,name:"HP Desktop Complete Set",cat:"Desktops",price:260,img:imgs.desk3,desc:"HP Desktop complete set. Great for office and home use.",badge:"Sale",colors:["#1a1a1a"],stock:2,reviews:13},
+
+  // ===================== ASUS =====================
+  {id:60,name:"Asus X543M",cat:"Asus",price:250,img:imgs.asus1,desc:"Asus X543M. Reliable everyday laptop for study and work.",badge:"Sale",colors:["#808080","#1a1a1a"],stock:4,reviews:33},
+  {id:61,name:"Asus X407U Core i3 Gaming",cat:"Asus",price:350,img:imgs.asus2,desc:"Asus X407U. Core i3 with gaming capability. Great mid-range performer.",badge:"gaming",colors:["#1a1a1a"],stock:3,reviews:27},
+  {id:62,name:"Asus X405S",cat:"Asus",price:170,img:imgs.asus3,desc:"Asus X405S. Slim and lightweight laptop for everyday use.",badge:"Sale",colors:["#808080"],stock:5,reviews:41},
+  {id:63,name:"Asus X580VD Gaming",cat:"Asus",price:250,img:imgs.asus4,desc:"Asus X580VD. Core i7-7700, Nvidia 4GB dedicated GPU. Great for gaming.",badge:"gaming",colors:["#1a1a1a"],stock:2,reviews:19},
+
+  // ===================== ACER =====================
+  {id:70,name:"Acer Aspire",cat:"Acer",price:190,old:260,img:imgs.acer1,desc:"Acer Aspire series. Various models available. Reliable everyday performer.",badge:"Sale",colors:["#808080","#1a1a1a"],stock:5,reviews:58},
+  {id:71,name:"Acer Extensa",cat:"Acer",price:175,old:200,img:imgs.acer2,desc:"Acer Extensa series. Lightweight business laptop.",badge:"Sale",colors:["#808080"],stock:4,reviews:44},
+  {id:72,name:"Acer Spin 1 SP 111-34",cat:"Acer",price:250,img:imgs.acer3,desc:"Acer Spin 1 convertible. Touchscreen 2-in-1. Portable and lightweight.",badge:"New",colors:["#c0c0c0","#808080"],stock:3,reviews:22},
+
+  // ===================== MACBOOKS =====================
+  {id:80,name:"MacBook Pro",cat:"MacBook",price:560,old:800,img:imgs.mac1,desc:"MacBook Pro various years. Fast, powerful, premium build. WhatsApp to check available models.",badge:"Sale",colors:["#808080","#c0c0c0"],stock:3,reviews:67},
+  {id:81,name:"MacBook Air",cat:"MacBook",price:305,old:450,img:imgs.mac2,desc:"MacBook Air various years. Ultra-light, great battery life. WhatsApp to check available models.",badge:"Sale",colors:["#808080","#d4a847"],stock:4,reviews:81},
+
+  // ===================== MSI & OTHER =====================
+  {id:90,name:"MSI Prestige",cat:"MSI",price:525,old:550,img:imgs.msi1,desc:"MSI Prestige series. Professional laptop with powerful performance.",badge:"New",colors:["#1a1a1a"],stock:2,reviews:14},
+  {id:91,name:"Haitech Core i5",cat:"MSI",price:250,img:imgs.msi2,desc:"Haitech Laptop. Core i5 processor. Reliable all-rounder.",badge:"Sale",colors:["#808080"],stock:3,reviews:9},
+  {id:92,name:"Toshiba Portege Z930-C055",cat:"MSI",price:300,img:imgs.acer2,desc:"Toshiba Portege Z930. Ultra-thin and light business ultrabook.",badge:"Sale",colors:["#808080"],stock:2,reviews:17},
+  {id:93,name:"Proline V146 Intel",cat:"MSI",price:200,img:imgs.lenovo_stock,desc:"Proline V146. Intel processor. Affordable and reliable.",badge:"Sale",colors:["#1a1a1a"],stock:4,reviews:11},
+  {id:94,name:"Meccer / Original ICASSA",cat:"MSI",price:200,img:imgs.asus3,desc:"Meccer / ICASSA laptop. Reliable budget-friendly option.",badge:"Sale",colors:["#808080"],stock:3,reviews:8},
+  {id:95,name:"ZedAir Life Plus Intel Celeron",cat:"MSI",price:150,img:imgs.acer3,desc:"ZedAir Life Plus. Intel Celeron J3160. Lightweight and affordable.",badge:"Sale",colors:["#1a1a1a"],stock:5,reviews:16},
+
+  // ===================== DESKTOPS & GAMING =====================
+  {id:100,name:"Legion Gaming Workstation",cat:"Desktops",price:600,img:imgs.desk1,desc:"Legion Gaming/Workstation. 6GB Nvidia GPU. Powerful for gaming and heavy work.",badge:"gaming",colors:["#1a1a1a"],stock:1,reviews:7},
+  {id:101,name:"Dell Precision 3520 Gaming PC",cat:"Desktops",price:350,img:imgs.desk2,desc:"Dell Precision 3520. Gaming PC capable. Great graphics performance.",badge:"gaming",colors:["#1a1a1a"],stock:2,reviews:11},
+  // id 32 (Dell AIO) and id 54 (HP Mini), 56 (HP Desktop) also in desktops
+
+  // ===================== PHONES & TABLETS =====================
+  {id:110,name:"iPhone 12 Pro Max 256GB",cat:"Phones",price:350,img:imgs.iphone1,desc:"iPhone 12 Pro Max. 256GB. Used, excellent condition. Great camera.",badge:"Sale",colors:["#1c1c1e","#c0c0c0","#2d4a6e"],stock:2,reviews:43},
+  {id:111,name:"Samsung Galaxy A06",cat:"Phones",price:160,old:180,img:imgs.sam2,desc:"Samsung Galaxy A06. Brand new. Great everyday smartphone.",badge:"New",colors:["#1c1c1e","#3a5a9a"],stock:8,reviews:54},
+  {id:112,name:"Samsung Galaxy A05",cat:"Phones",price:140,old:155,img:imgs.sam1,desc:"Samsung Galaxy A05. Brand new, reliable budget smartphone.",badge:"Sale",colors:["#1c1c1e","#c0c0c0"],stock:9,reviews:67},
+  {id:113,name:"Samsung Galaxy M13",cat:"Phones",price:190,old:210,img:imgs.sam3,desc:"Samsung Galaxy M13. Brand new, large battery, great display.",badge:"Sale",colors:["#1c1c1e","#3a70b8"],stock:6,reviews:48},
+  {id:114,name:"Samsung Galaxy Tab S8",cat:"Phones",price:800,img:imgs.samsung_tab,desc:"Samsung Galaxy Tab S8. Brand new sealed. Premium Android tablet.",badge:"New",colors:["#1a1a1a","#c0c0c0"],stock:2,reviews:21},
+  {id:115,name:"C-Idea Tablet 8GB Plus",cat:"Phones",price:90,old:100,img:imgs.tab4,desc:"C-Idea Tablet 8GB Plus. Great for browsing, study and entertainment.",badge:"New",colors:["#1a1a1a","#c0c0c0"],stock:10,reviews:31},
+  {id:116,name:"Amazon Tablet 8th Gen",cat:"Phones",price:110,old:125,img:imgs.tab2,desc:"Amazon Fire Tablet 8th Gen. Compact, reliable entertainment tablet.",badge:"Sale",colors:["#1a1a1a"],stock:8,reviews:42},
+
+  // ===================== NETWORKING =====================
+  {id:120,name:"5G Router + UPS (ZTE)",cat:"Networking",price:120,img:imgs.router1,desc:"ZTE 5G Router bundled with UPS backup. Never lose your connection.",badge:"New",colors:["#ffffff","#1a1a1a"],stock:6,reviews:28},
+  {id:121,name:"5G Router (Zol/Telone/Africom)",cat:"Networking",price:50,img:imgs.router2,desc:"5G Router compatible with Zol, Telone and Africom SIMs.",badge:"Sale",colors:["#ffffff"],stock:10,reviews:44},
+  {id:122,name:"Huawei Router 5G",cat:"Networking",price:50,img:imgs.router1,desc:"Huawei 5G Router. Fast and reliable home internet solution.",badge:"Sale",colors:["#ff0000","#ffffff"],stock:8,reviews:37},
+  {id:123,name:"4G LTE Router 8hr Battery",cat:"Networking",price:60,img:imgs.router2,desc:"4G LTE Router with 8-hour battery backup. Take internet anywhere.",badge:"New",colors:["#1a1a1a","#ffffff"],stock:7,reviews:31},
+  {id:124,name:"WiFi Plus Router",cat:"Networking",price:70,img:imgs.router1,desc:"WiFi Plus Router. Boost your home or office wireless coverage.",badge:"New",colors:["#ffffff"],stock:6,reviews:19},
+  {id:125,name:"Starlink Mini Kit",cat:"Networking",price:320,img:imgs.starlink,desc:"Starlink Mini satellite internet kit. High-speed internet anywhere in Zimbabwe.",badge:"New",colors:["#1a1a1a"],stock:3,reviews:16},
+  {id:126,name:"Zol SIM + Mifi",cat:"Networking",price:100,img:imgs.router2,desc:"Zol SIM card bundled with Mifi device. Portable internet on the go.",badge:"New",colors:["#ff6600","#ffffff"],stock:5,reviews:22},
+  {id:127,name:"Huawei Mifi Hotspot",cat:"Networking",price:25,img:imgs.router1,desc:"Huawei Mifi Hotspot. Share mobile data over WiFi. Compact and portable.",badge:"Sale",colors:["#ff0000","#ffffff"],stock:10,reviews:48},
+
+  // ===================== STORAGE =====================
+  {id:130,name:"1TB SSD NVMe",cat:"Storage",price:60,img:imgs.ssd1,desc:"1TB NVMe SSD. Ultra-fast storage for your laptop or desktop.",badge:"New",colors:["#1a1a1a"],stock:10,reviews:67},
+  {id:131,name:"1TB SSD",cat:"Storage",price:40,img:imgs.ssd2,desc:"1TB SATA SSD. Big upgrade from a hard drive. Fast and silent.",badge:"Sale",colors:["#1a1a1a"],stock:10,reviews:84},
+  {id:132,name:"1TB External HDD",cat:"Storage",price:35,img:imgs.hdd1,desc:"1TB External Hard Drive. Portable storage for your files and backups.",badge:"Sale",colors:["#1a1a1a","#808080"],stock:8,reviews:91},
+  {id:133,name:"External Hard Drive Original",cat:"Storage",price:35,img:imgs.hdd1,desc:"External Hard Drive. Original brand. Portable and reliable.",badge:"Sale",colors:["#1a1a1a"],stock:8,reviews:73},
+  {id:134,name:"External Hard Disk",cat:"Storage",price:25,img:imgs.acc4,desc:"External Hard Disk. Budget-friendly portable storage option.",badge:"Sale",colors:["#1a1a1a","#808080"],stock:10,reviews:55},
+  {id:135,name:"120GB External SSD",cat:"Storage",price:15,img:imgs.ssd2,desc:"120GB External SSD. Fast, compact, pocket-sized storage.",badge:"Sale",colors:["#1a1a1a"],stock:12,reviews:39},
+
+  // ===================== ELECTRONICS & ACCESSORIES =====================
+  {id:140,name:"JBL Flip 5 Speaker",cat:"Electronics",price:100,img:imgs.speaker1,desc:"JBL Flip 5. Waterproof Bluetooth speaker. Bold, powerful sound.",badge:"New",colors:["#1a1a1a","#ff0000","#0000ff"],stock:5,reviews:112},
+  {id:141,name:"Brand New Mini PC",cat:"Electronics",price:150,img:imgs.minipc1,desc:"Brand new Mini PC. Compact desktop solution. Great for office use.",badge:"New",colors:["#1a1a1a"],stock:4,reviews:23},
+  {id:142,name:"Samsung Smart TV 40\"",cat:"Electronics",price:350,img:imgs.tv1,desc:"Samsung 40\" Smart TV. Full HD display with smart features.",badge:"New",colors:["#1a1a1a"],stock:3,reviews:44},
+  {id:143,name:"Smart TV Apple Box 4K",cat:"Electronics",price:300,img:imgs.tv1,desc:"Smart TV Apple Box 4K. Stream all your favourite content in 4K.",badge:"New",colors:["#1a1a1a"],stock:3,reviews:31},
+  {id:144,name:"Amazon Echo Alexa Speaker",cat:"Electronics",price:100,img:imgs.echo1,desc:"Amazon Echo Alexa. Original. Smart home speaker with voice control.",badge:"New",colors:["#1a1a1a"],stock:5,reviews:88},
+  {id:145,name:"Dual Core 8GB RAM Mini PC",cat:"Electronics",price:130,img:imgs.minipc1,desc:"Dual Core, 8GB RAM, expandable to 1TB. Compact desktop PC.",badge:"New",colors:["#1a1a1a"],stock:3,reviews:17},
+  {id:146,name:"Remax Power Bank RPP-123",cat:"Electronics",price:60,img:imgs.pwrbank1,desc:"Remax RPP-123 Power Bank. High capacity, fast charging.",badge:"New",colors:["#1a1a1a","#808080"],stock:8,reviews:55},
+  {id:147,name:"PD Power Bank",cat:"Electronics",price:20,img:imgs.acc3,desc:"PD Power Bank. Fast PD charging. Compact and portable.",badge:"Sale",colors:["#1a1a1a","#808080"],stock:10,reviews:43},
+  {id:148,name:"Power Station",cat:"Electronics",price:220,img:imgs.powerstation,desc:"Power Station. Portable power for your devices during load shedding.",badge:"New",colors:["#1a1a1a"],stock:3,reviews:29},
+  {id:149,name:"AirPods Pro",cat:"Electronics",price:18,img:imgs.acc1,desc:"Authentic engineered Apple sound. Excellent audio quality.",badge:"Sale",colors:["#ffffff","#1a1a1a"],stock:10,reviews:203},
+  {id:150,name:"Smart Watch",cat:"Electronics",price:18,img:imgs.acc2,desc:"Comes with extra belt. Great value smartwatch.",badge:"Sale",colors:["#1a1a1a","#808080"],stock:8,reviews:145},
+];
+
+const faqs=[
+  {q:"How do I place an order?",a:"Simply WhatsApp us at +263 71 818 8800. Send us the product name and your location, and we'll confirm availability and arrange delivery."},
+  {q:"Do you deliver outside Harare?",a:"Yes! We deliver nationwide across Zimbabwe. Delivery times and costs vary by location. WhatsApp us for a delivery quote."},
+  {q:"What payment methods do you accept?",a:"We accept EcoCash, bank transfers, Visa/Mastercard, and cash. Payment after work done on some orders."},
+  {q:"Do your products come with a warranty?",a:"Yes, all products come with a warranty. Duration varies by product. We provide after-sales support via WhatsApp."},
+  {q:"Can I see the product before buying?",a:"Yes! You can arrange a viewing in Harare. WhatsApp us to set up a time and location convenient for you."},
+  {q:"Do you sell brand new or used laptops?",a:"We sell both! Brand new sealed units, refurbished ex-UK units, and quality second-hand devices. All clearly labelled."},
+  {q:"What if I receive a faulty product?",a:"We have a clear returns policy. Contact us within 7 days of delivery via WhatsApp and we'll sort it out immediately."},
+  {q:"Do you offer website development?",a:"Yes! We build professional websites for $35 (SEO included). Domain is $5/year. Payment after work is done."},
+  {q:"Do you sell networking equipment?",a:"Yes! We stock 5G routers, Starlink Mini kits, Mifi hotspots and more. WhatsApp us to check current availability."},
+];
+
+const brandsData=[
+  {name:"Dell",sub:"Inspiron, Latitude, Vostro",color:"#007db8",sec:"section-dell"},
+  {name:"HP",sub:"EliteBook, ProBook, Spectre",color:"#0096d6",sec:"section-hp"},
+  {name:"Lenovo",sub:"ThinkPad, IdeaPad",color:"#e8001c",sec:"section-lenovo"},
+  {name:"Asus",sub:"Vivobook, Gaming",color:"#009a44",sec:"section-asus"},
+  {name:"Acer",sub:"Aspire, Extensa, Spin",color:"#83b81a",sec:"section-acer"},
+  {name:"Apple",sub:"MacBook Air & Pro",color:"#555555",sec:"section-macbook"},
+  {name:"MSI",sub:"Prestige & Other Brands",color:"#cc0000",sec:"section-msi"},
+  {name:"Networking",sub:"5G, Starlink, Mifi",color:"#00b4d8",sec:"section-networking"},
+];
+
+let cart=[],wishlist=new Set(),cartOpen=false;
+
+function card(p){
+  const hasOld=p.old&&p.old>p.price;
+  const isW=wishlist.has(p.id);
+  const badgeCls=p.badge==='New'?'new':p.badge==='Sale'?'sale':p.badge==='gaming'?'gaming':'';
+  return`<div class="product-card" onclick="openPDP(${p.id})">
+    <div class="product-img">
+      ${p.badge?`<span class="product-badge ${badgeCls}">${p.badge}</span>`:''}
+      <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.src='${imgs.dell6}'"/>
+      <button class="wishlist-btn${isW?' active':''}" onclick="toggleWish(event,${p.id})"><i class="fa fa-heart"></i></button>
+    </div>
+    <div class="product-info">
+      <div class="product-name">${p.name}</div>
+      <div class="product-spec">${p.desc.substring(0,58)}…</div>
+      <div class="product-stars"><span class="stars">★★★★★</span><span class="review-count">(${p.reviews||99})</span></div>
+      <div class="product-bottom">
+        <div class="product-price">$${p.price}${hasOld?`<span class="old-price">$${p.old}</span>`:''}</div>
+        <button class="btn-cart" onclick="addToCart(event,${p.id})">Add to cart</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderGrid(fn,id){
+  const el=document.getElementById(id);
+  if(el)el.innerHTML=products.filter(fn).map(card).join('')||'<div style="grid-column:1/-1;text-align:center;padding:44px;color:var(--text-muted)">No products found</div>';
+}
+
+function renderAll(){
+  const laptopCats=['Lenovo','Dell','HP','Asus','Acer','MacBook','MSI'];
+  renderGrid(p=>laptopCats.includes(p.cat),'allLaptopsGrid');
+  renderGrid(p=>p.cat==='Lenovo','lenovoGrid');
+  renderGrid(p=>p.cat==='Dell','dellGrid');
+  renderGrid(p=>p.cat==='HP','hpGrid');
+  renderGrid(p=>p.cat==='Asus','asusGrid');
+  renderGrid(p=>p.cat==='Acer','acerGrid');
+  renderGrid(p=>p.cat==='MacBook','macbookGrid');
+  renderGrid(p=>p.cat==='MSI','msiGrid');
+  renderGrid(p=>p.cat==='Desktops','desktopsGrid');
+  renderGrid(p=>p.cat==='Phones','phonesGrid');
+  renderGrid(p=>p.cat==='Networking','networkingGrid');
+  renderGrid(p=>p.cat==='Storage','storageGrid');
+  renderGrid(p=>p.cat==='Electronics','accessoriesGrid');
+}
+
+function renderBrands(){
+  document.getElementById('brandsGrid').innerHTML=brandsData.map(b=>`<div class="brand-card" onclick="scrollToId('${b.sec}')"><div class="brand-logo" style="background:${b.color}">${b.name.charAt(0)}</div><div><div class="brand-name">${b.name}</div><div class="brand-sub">${b.sub}</div></div></div>`).join('');
+}
+
+function renderFaq(){
+  document.getElementById('faqList').innerHTML=faqs.map((f,i)=>`<div class="faq-item" id="faqItem${i}"><div class="faq-question" onclick="toggleFaq(${i})"><div class="faq-question-text">${f.q}</div><div class="faq-icon"><i class="fa fa-plus"></i></div></div><div class="faq-answer"><div class="faq-answer-inner">${f.a}</div></div></div>`).join('');
+}
+
+function toggleFaq(i){
+  const el=document.getElementById('faqItem'+i);
+  const wasOpen=el.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(e=>{e.classList.remove('open');e.querySelector('.faq-icon i').className='fa fa-plus';});
+  if(!wasOpen){el.classList.add('open');el.querySelector('.faq-icon i').className='fa fa-times';}
+}
+
+function toggleWish(e,id){
+  e.stopPropagation();
+  if(wishlist.has(id))wishlist.delete(id);else wishlist.add(id);
+  renderAll();
+  showToast(wishlist.has(id)?'Added to wishlist':'Removed from wishlist');
+}
+
+function addToCart(e,id){
+  e.stopPropagation();
+  const p=products.find(x=>x.id===id),ex=cart.find(x=>x.id===id);
+  if(ex)ex.qty++;else cart.push({...p,qty:1});
+  updateCartUI();
+  showToast(`${p.name} added to cart`);
+}
+
+function removeFromCart(id){cart=cart.filter(x=>x.id!==id);updateCartUI();}
+
+function changeQty(id,d){
+  const i=cart.find(x=>x.id===id);
+  if(!i)return;
+  i.qty+=d;
+  if(i.qty<=0)removeFromCart(id);else updateCartUI();
+}
+
+function updateCartUI(){
+  const total=cart.reduce((s,i)=>s+i.qty,0);
+  document.getElementById('cartCount').textContent=total;
+  const empty=!cart.length;
+  document.getElementById('cartEmpty').style.display=empty?'block':'none';
+  document.getElementById('cartFooter').style.display=empty?'none':'block';
+  if(!empty){
+    document.getElementById('cartTotal').textContent='$'+cart.reduce((s,i)=>s+(i.price*i.qty),0).toFixed(2);
+    document.getElementById('cartItems').innerHTML=`<div class="cart-empty" id="cartEmpty" style="display:none"></div>`+cart.map(i=>`<div class="cart-item"><img class="cart-item-img" src="${i.img}" alt="${i.name}" onerror="this.src='${imgs.dell6}'"/><div class="cart-item-info"><h4>${i.name}</h4><div class="cart-item-price">$${(i.price*i.qty).toFixed(2)}</div><div class="qty-ctrl"><button class="qty-btn" onclick="changeQty(${i.id},-1)">−</button><span class="qty-num">${i.qty}</span><button class="qty-btn" onclick="changeQty(${i.id},1)">+</button></div></div><button class="cart-item-remove" onclick="removeFromCart(${i.id})"><i class="fa fa-trash"></i></button></div>`).join('');
+  }
+}
+
+function toggleCart(){
+  cartOpen=!cartOpen;
+  document.getElementById('cartDrawer').classList.toggle('open',cartOpen);
+  document.getElementById('cartOverlay').classList.toggle('open',cartOpen);
+  document.getElementById('overlay').classList.remove('open');
+  document.getElementById('mobileNav').classList.remove('open');
+}
+
+function checkout(){
+  if(!cart.length){showToast('Cart is empty!');return;}
+  const msg=`Hi New Level Unlocked! I'd like to order:\n${cart.map(i=>`• ${i.name} x${i.qty} = $${(i.price*i.qty).toFixed(2)}`).join('\n')}\n\nTotal: $${cart.reduce((s,i)=>s+(i.price*i.qty),0).toFixed(2)}`;
+  window.open(`https://wa.me/263718188800?text=${encodeURIComponent(msg)}`,'_blank');
+}
+
+let pdpQty=1;
+function openPDP(id){
+  const p=products.find(x=>x.id===id);if(!p)return;
+  pdpQty=1;
+  document.getElementById('pdpBreadCat').textContent=p.cat;
+  document.getElementById('pdpBreadName').textContent=p.name;
+  document.getElementById('pdpMainImg').src=p.img;
+  document.getElementById('pdpThumbs').innerHTML=[p.img,p.img,p.img].map((img,i)=>`<div class="pdp-thumb${i===0?' active':''}" onclick="pdpThumb(this,'${img}')"><img src="${img}" alt="" onerror="this.src='${imgs.dell6}'"/></div>`).join('');
+  const hasOld=p.old&&p.old>p.price;
+  const dots=(p.colors||['#1a1a1a']).map((c,i)=>`<div class="pdp-color-dot${i===0?' active':''}" style="background:${c}" onclick="pdpColor(this)"></div>`).join('');
+  document.getElementById('pdpInfo').innerHTML=`
+    <div class="pdp-badge">${p.badge||'In Stock'}</div>
+    <h1 class="pdp-name">${p.name}</h1>
+    <div class="pdp-stars-row"><span class="stars" style="font-size:15px">★★★★★</span>&nbsp;4.9 &nbsp;|&nbsp; ${p.reviews||99} reviews</div>
+    <div class="pdp-price-row"><div class="pdp-price">$${p.price}</div>${hasOld?`<div class="pdp-old-price">$${p.old}</div>`:''}</div>
+    <div class="pdp-monthly">WhatsApp us to order now · Fast delivery across Zimbabwe</div>
+    <div class="pdp-desc">${p.desc}</div>
+    <div class="pdp-label">Choose Colour</div>
+    <div class="pdp-colors">${dots}</div>
+    <div class="pdp-stock-note"><i class="fa fa-fire"></i> Only ${p.stock} units left</div>
+    <div class="pdp-qty-row"><div class="pdp-label" style="margin:0">Quantity</div><div class="pdp-qty-ctrl"><button class="qty-btn" onclick="pdpQtyChange(-1)">−</button><span class="qty-num" id="pdpQtyNum" style="font-size:14.5px;font-weight:700;min-width:34px;text-align:center;border-left:1px solid var(--border);border-right:1px solid var(--border);height:38px;display:flex;align-items:center;justify-content:center;padding:0 7px">1</span><button class="qty-btn" onclick="pdpQtyChange(1)">+</button></div></div>
+    <div class="pdp-btns"><button class="pdp-btn-buy" onclick="pdpBuy(${p.id})"><i class="fa-brands fa-whatsapp"></i> Buy via WhatsApp</button><button class="pdp-btn-cart" onclick="pdpCart(${p.id})">Add to Cart</button></div>
+    <div class="pdp-delivery">
+      <div class="pdp-delivery-item"><i class="fa fa-truck"></i><div><h5>Free Delivery on $200+</h5><p>Fast delivery across Zimbabwe within 24 hours</p></div></div>
+      <div class="pdp-delivery-item"><i class="fa fa-rotate-left"></i><div><h5>Easy Returns</h5><p>7-day return policy. Contact us via WhatsApp</p></div></div>
+      <div class="pdp-delivery-item"><i class="fa fa-shield-halved"></i><div><h5>Warranty Included</h5><p>All products come with warranty and after-sales support</p></div></div>
+    </div>`;
+  const rel=products.filter(x=>x.cat===p.cat&&x.id!==p.id).slice(0,4);
+  document.getElementById('pdpRelated').innerHTML=rel.length?`<h3>You May Also Like</h3><div class="pdp-related-grid">${rel.map(card).join('')}</div>`:'';
+  document.getElementById('pdpPage').classList.add('open');
+  document.getElementById('pdpPage').scrollTop=0;
+  document.body.style.overflow='hidden';
+}
+
+function closePDP(){document.getElementById('pdpPage').classList.remove('open');document.body.style.overflow='';}
+function pdpThumb(el,src){document.getElementById('pdpMainImg').src=src;document.querySelectorAll('.pdp-thumb').forEach(t=>t.classList.remove('active'));el.classList.add('active');}
+function pdpColor(el){document.querySelectorAll('.pdp-color-dot').forEach(d=>d.classList.remove('active'));el.classList.add('active');}
+function pdpQtyChange(d){pdpQty=Math.max(1,pdpQty+d);const el=document.getElementById('pdpQtyNum');if(el)el.textContent=pdpQty;}
+function pdpCart(id){const p=products.find(x=>x.id===id),ex=cart.find(x=>x.id===id);if(ex)ex.qty+=pdpQty;else cart.push({...p,qty:pdpQty});updateCartUI();showToast(`${p.name} added to cart`);closePDP();setTimeout(()=>toggleCart(),350);}
+function pdpBuy(id){const p=products.find(x=>x.id===id);const msg=`Hi! I want to order: ${p.name} x${pdpQty} = $${(p.price*pdpQty).toFixed(2)}`;window.open(`https://wa.me/263718188800?text=${encodeURIComponent(msg)}`,'_blank');}
+
+function handleSearch(e){
+  const q=e.target.value.toLowerCase().trim();
+  const allSec=document.getElementById('section-all');
+  if(!q){allSec.style.display='none';return;}
+  const f=products.filter(p=>p.name.toLowerCase().includes(q)||p.desc.toLowerCase().includes(q)||p.cat.toLowerCase().includes(q));
+  document.getElementById('allGrid').innerHTML=f.length?f.map(card).join(''):`<div style="grid-column:1/-1;text-align:center;padding:44px;color:var(--text-muted)"><i class="fa fa-search" style="font-size:36px;display:block;margin-bottom:12px"></i><p>No results for "${e.target.value}"</p></div>`;
+  allSec.style.display='block';
+  scrollToId('section-all');
+}
+function clearSearch(){document.getElementById('searchInput').value='';document.getElementById('section-all').style.display='none';}
+
+function toggleMob(){document.getElementById('mobileNav').classList.toggle('open');document.getElementById('overlay').classList.toggle('open');}
+function closeMob(){document.getElementById('mobileNav').classList.remove('open');document.getElementById('overlay').classList.remove('open');}
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}
+function scrollToId(id){const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth'});}
+
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closePDP();if(cartOpen)toggleCart();}});
+
+renderAll();
+renderBrands();
+renderFaq();
+</script>
+</body>
+</html>
+H
